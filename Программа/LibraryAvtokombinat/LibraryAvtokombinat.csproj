@@ -96,6 +96,7 @@
     <Compile Include="Models\WorkShift.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Services\DriverService.cs" />
+    <Compile Include="Services\VehicleService.cs" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>
