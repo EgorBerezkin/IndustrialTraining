@@ -89,7 +89,6 @@
             this.buttonDrivers.TabIndex = 1;
             this.buttonDrivers.Text = "Водители";
             this.buttonDrivers.UseVisualStyleBackColor = true;
-            this.buttonDrivers.Click += new System.EventHandler(this.buttonDrivers_Click);
             // 
             // buttonHome
             // 
@@ -99,7 +98,6 @@
             this.buttonHome.TabIndex = 0;
             this.buttonHome.Text = "Главная";
             this.buttonHome.UseVisualStyleBackColor = true;
-            this.buttonHome.Click += new System.EventHandler(this.buttonHome_Click);
             // 
             // panelContent
             // 

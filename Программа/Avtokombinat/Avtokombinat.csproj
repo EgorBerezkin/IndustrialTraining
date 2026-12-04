@@ -121,10 +121,16 @@
     <Compile Include="ScheduleForm.Designer.cs">
       <DependentUpon>ScheduleForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="VehicleForm.cs">
+    <Compile Include="VehiclesForms\VehicleEditForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="VehicleForm.Designer.cs">
+    <Compile Include="VehiclesForms\VehicleEditForm.Designer.cs">
+      <DependentUpon>VehicleEditForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="VehiclesForms\VehicleForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="VehiclesForms\VehicleForm.Designer.cs">
       <DependentUpon>VehicleForm.cs</DependentUpon>
     </Compile>
     <Compile Include="WorkShiftForm.cs">
@@ -154,7 +160,10 @@
     <EmbeddedResource Include="ScheduleForm.resx">
       <DependentUpon>ScheduleForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="VehicleForm.resx">
+    <EmbeddedResource Include="VehiclesForms\VehicleEditForm.resx">
+      <DependentUpon>VehicleEditForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="VehiclesForms\VehicleForm.resx">
       <DependentUpon>VehicleForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="WorkShiftForm.resx">
