@@ -95,10 +95,16 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="DriverForm.cs">
+    <Compile Include="DriversForms\DriverEditForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="DriverForm.Designer.cs">
+    <Compile Include="DriversForms\DriverEditForm.Designer.cs">
+      <DependentUpon>DriverEditForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DriversForms\DriverForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DriversForms\DriverForm.Designer.cs">
       <DependentUpon>DriverForm.cs</DependentUpon>
     </Compile>
     <Compile Include="MainForm.cs">
@@ -127,7 +133,10 @@
     <Compile Include="WorkShiftForm.Designer.cs">
       <DependentUpon>WorkShiftForm.cs</DependentUpon>
     </Compile>
-    <EmbeddedResource Include="DriverForm.resx">
+    <EmbeddedResource Include="DriversForms\DriverEditForm.resx">
+      <DependentUpon>DriverEditForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DriversForms\DriverForm.resx">
       <DependentUpon>DriverForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="MainForm.resx">

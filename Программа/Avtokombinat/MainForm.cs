@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Avtokombinat.DriversForms;
 using LibraryAvtokombinat;
 
 namespace Avtokombinat
@@ -34,7 +35,6 @@ namespace Avtokombinat
                 activeForm.Close();
                 activeForm.Dispose();
             }
-
             activeForm = form;
 
             form.TopLevel = false;
@@ -54,7 +54,6 @@ namespace Avtokombinat
                 activeForm.Dispose();
                 activeForm = null;
             }
-
             panelContent.Controls.Clear();
 
             panelContent.Controls.Add(labelWelcome);

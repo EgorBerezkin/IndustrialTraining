@@ -89,6 +89,7 @@
             this.buttonDrivers.TabIndex = 1;
             this.buttonDrivers.Text = "Водители";
             this.buttonDrivers.UseVisualStyleBackColor = true;
+            this.buttonDrivers.Click += new System.EventHandler(this.buttonDrivers_Click);
             // 
             // buttonHome
             // 
@@ -98,6 +99,7 @@
             this.buttonHome.TabIndex = 0;
             this.buttonHome.Text = "Главная";
             this.buttonHome.UseVisualStyleBackColor = true;
+            this.buttonHome.Click += new System.EventHandler(this.buttonHome_Click);
             // 
             // panelContent
             // 
@@ -106,7 +108,7 @@
             this.panelContent.Controls.Add(this.labelWelcome);
             this.panelContent.Location = new System.Drawing.Point(232, 69);
             this.panelContent.Name = "panelContent";
-            this.panelContent.Size = new System.Drawing.Size(503, 443);
+            this.panelContent.Size = new System.Drawing.Size(636, 443);
             this.panelContent.TabIndex = 1;
             // 
             // labelWelcome
