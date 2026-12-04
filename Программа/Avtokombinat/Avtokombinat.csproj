@@ -133,10 +133,16 @@
     <Compile Include="VehiclesForms\VehicleForm.Designer.cs">
       <DependentUpon>VehicleForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="WorkShiftForm.cs">
+    <Compile Include="WorkShiftsForms\WorkShiftEditForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="WorkShiftForm.Designer.cs">
+    <Compile Include="WorkShiftsForms\WorkShiftEditForm.Designer.cs">
+      <DependentUpon>WorkShiftEditForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="WorkShiftsForms\WorkShiftForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="WorkShiftsForms\WorkShiftForm.Designer.cs">
       <DependentUpon>WorkShiftForm.cs</DependentUpon>
     </Compile>
     <EmbeddedResource Include="DriversForms\DriverEditForm.resx">
@@ -166,7 +172,10 @@
     <EmbeddedResource Include="VehiclesForms\VehicleForm.resx">
       <DependentUpon>VehicleForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="WorkShiftForm.resx">
+    <EmbeddedResource Include="WorkShiftsForms\WorkShiftEditForm.resx">
+      <DependentUpon>WorkShiftEditForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="WorkShiftsForms\WorkShiftForm.resx">
       <DependentUpon>WorkShiftForm.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="packages.config" />
