@@ -13,9 +13,52 @@ namespace Avtokombinat
 {
     public partial class MainForm : Form
     {
+        private Form activeForm = null;
+
         public MainForm()
         {
             InitializeComponent();
+
+            buttonHome.Click += (s, e) => ShowHome();
+            buttonDrivers.Click += (s, e) => OpenForm(new DriverForm());
+            buttonVehicles.Click += (s, e) => OpenForm(new VehicleForm());
+            buttonShifts.Click += (s, e) => OpenForm(new WorkShiftForm());
+            buttonSchedule.Click += (s, e) => OpenForm(new ScheduleForm());
+        }
+
+        // Открытие формы внутри рабочей панели
+        private void OpenForm(Form form)
+        {
+            if (activeForm != null)
+            {
+                activeForm.Close();
+                activeForm.Dispose();
+            }
+
+            activeForm = form;
+
+            form.TopLevel = false;
+            form.FormBorderStyle = FormBorderStyle.None;
+            form.Dock = DockStyle.Fill;
+
+            panelContent.Controls.Clear();
+            panelContent.Controls.Add(form);
+
+            form.Show();
+        }
+        private void ShowHome()
+        {
+            if (activeForm != null)
+            {
+                activeForm.Close();
+                activeForm.Dispose();
+                activeForm = null;
+            }
+
+            panelContent.Controls.Clear();
+
+            panelContent.Controls.Add(labelWelcome);
+            panelContent.Controls.Add(labelDescription);
         }
     }
 }
