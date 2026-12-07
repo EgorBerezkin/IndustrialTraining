@@ -19,6 +19,8 @@ namespace Avtokombinat.WorkShiftsForms
         public WorkShiftEditForm(WorkShift shift = null)
         {
             InitializeComponent();
+            // Сохраняем выбранную смену
+            currentShift = shift;
 
             LoadDrivers();
             LoadVehicles();
@@ -34,10 +36,15 @@ namespace Avtokombinat.WorkShiftsForms
                 comboBoxDriver.SelectedValue = currentShift.DriverId;
                 comboBoxVehicle.SelectedValue = currentShift.VehicleId;
 
+                // Загружаем маршрут
                 if (currentShift.RouteId.HasValue)
+                {
                     comboBoxRoute.SelectedValue = currentShift.RouteId.Value;
+                }
                 else
+                {
                     comboBoxRoute.SelectedIndex = -1;
+                }
             }
             else
             {
@@ -89,7 +96,9 @@ namespace Avtokombinat.WorkShiftsForms
             if (comboBoxRoute.SelectedValue != null)
                 shift.RouteId = Convert.ToInt32(comboBoxRoute.SelectedValue);
             else
-                shift.RouteId = null; shift.StartTime = dateTimePickerStart.Value;
+                shift.RouteId = null;
+
+            shift.StartTime = dateTimePickerStart.Value;
             shift.EndTime = dateTimePickerEnd.Value;
 
             if (shift.EndTime <= shift.StartTime)

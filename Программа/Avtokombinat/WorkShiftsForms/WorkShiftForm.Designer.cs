@@ -50,14 +50,14 @@
             this.dataGridViewShifts.AllowUserToAddRows = false;
             this.dataGridViewShifts.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dataGridViewShifts.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridViewShifts.Location = new System.Drawing.Point(16, 49);
+            this.dataGridViewShifts.Location = new System.Drawing.Point(16, 46);
             this.dataGridViewShifts.MultiSelect = false;
             this.dataGridViewShifts.Name = "dataGridViewShifts";
             this.dataGridViewShifts.ReadOnly = true;
             this.dataGridViewShifts.RowHeadersWidth = 51;
             this.dataGridViewShifts.RowTemplate.Height = 24;
             this.dataGridViewShifts.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dataGridViewShifts.Size = new System.Drawing.Size(436, 259);
+            this.dataGridViewShifts.Size = new System.Drawing.Size(797, 259);
             this.dataGridViewShifts.TabIndex = 1;
             // 
             // buttonAdd
@@ -95,7 +95,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.DarkSeaGreen;
-            this.ClientSize = new System.Drawing.Size(518, 450);
+            this.ClientSize = new System.Drawing.Size(944, 450);
             this.Controls.Add(this.buttonDelete);
             this.Controls.Add(this.buttonEdit);
             this.Controls.Add(this.buttonAdd);
