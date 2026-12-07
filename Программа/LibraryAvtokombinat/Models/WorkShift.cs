@@ -9,5 +9,6 @@ namespace LibraryAvtokombinat.Models
         public DateTime EndTime { get; set; }
         public int DriverId { get; set; }
         public int VehicleId { get; set; }
+        public int? RouteId { get; set; }
     }
 }

@@ -38,6 +38,8 @@
             this.dateTimePickerEnd = new System.Windows.Forms.DateTimePicker();
             this.buttonSave = new System.Windows.Forms.Button();
             this.buttonCancel = new System.Windows.Forms.Button();
+            this.labelRoute = new System.Windows.Forms.Label();
+            this.comboBoxRoute = new System.Windows.Forms.ComboBox();
             this.SuspendLayout();
             // 
             // labelDriver
@@ -132,11 +134,31 @@
             this.buttonCancel.UseVisualStyleBackColor = true;
             this.buttonCancel.Click += new System.EventHandler(this.buttonCancel_Click);
             // 
+            // labelRoute
+            // 
+            this.labelRoute.AutoSize = true;
+            this.labelRoute.Location = new System.Drawing.Point(12, 101);
+            this.labelRoute.Name = "labelRoute";
+            this.labelRoute.Size = new System.Drawing.Size(66, 16);
+            this.labelRoute.TabIndex = 12;
+            this.labelRoute.Text = "Маршрут";
+            // 
+            // comboBoxRoute
+            // 
+            this.comboBoxRoute.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboBoxRoute.FormattingEnabled = true;
+            this.comboBoxRoute.Location = new System.Drawing.Point(143, 93);
+            this.comboBoxRoute.Name = "comboBoxRoute";
+            this.comboBoxRoute.Size = new System.Drawing.Size(200, 24);
+            this.comboBoxRoute.TabIndex = 13;
+            // 
             // WorkShiftEditForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(566, 450);
+            this.Controls.Add(this.comboBoxRoute);
+            this.Controls.Add(this.labelRoute);
             this.Controls.Add(this.buttonCancel);
             this.Controls.Add(this.buttonSave);
             this.Controls.Add(this.dateTimePickerEnd);
@@ -166,5 +188,7 @@
         private System.Windows.Forms.DateTimePicker dateTimePickerEnd;
         private System.Windows.Forms.Button buttonSave;
         private System.Windows.Forms.Button buttonCancel;
+        private System.Windows.Forms.Label labelRoute;
+        private System.Windows.Forms.ComboBox comboBoxRoute;
     }
 }

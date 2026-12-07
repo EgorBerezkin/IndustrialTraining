@@ -14,6 +14,7 @@ namespace Avtokombinat
         private WorkShiftService workShiftService = new WorkShiftService();
         private DriverService driverService = new DriverService();
         private VehicleService vehicleService = new VehicleService();
+        private RouteService routeService = new RouteService();
         private List<WorkShift> shifts = new List<WorkShift>();
 
         public WorkShiftForm()
@@ -30,17 +31,20 @@ namespace Avtokombinat
                 shifts = workShiftService.GetAllShifts();
                 var drivers = driverService.GetAllDrivers();
                 var vehicles = vehicleService.GetAllVehicles();
+                var routes = routeService.GetAllRoutes();
 
                 dataGridViewShifts.DataSource = shifts.Select(shift =>
                 {
                     var driver = drivers.FirstOrDefault(d => d.Id == shift.DriverId);
                     var vehicle = vehicles.FirstOrDefault(v => v.Id == shift.VehicleId);
+                    var route = routes.FirstOrDefault(r => r.Id == shift.RouteId);
 
                     return new
                     {
                         Id = shift.Id,
                         Driver = driver != null ? driver.FIO : "Не найден",
                         Vehicle = vehicle != null ? vehicle.Brand + " (" + vehicle.RegistrationNumber + ")" : "Не найден",
+                        Route = route != null ? route.Name : "Не указан",
                         StartTime = shift.StartTime.ToString("dd.MM.yyyy HH:mm"),
                         EndTime = shift.EndTime.ToString("dd.MM.yyyy HH:mm")
                     };
@@ -49,6 +53,7 @@ namespace Avtokombinat
                 dataGridViewShifts.Columns["Id"].HeaderText = "Номер смены";
                 dataGridViewShifts.Columns["Driver"].HeaderText = "Водитель";
                 dataGridViewShifts.Columns["Vehicle"].HeaderText = "Автомобиль";
+                dataGridViewShifts.Columns["Route"].HeaderText = "Маршрут";
                 dataGridViewShifts.Columns["StartTime"].HeaderText = "Начало смены";
                 dataGridViewShifts.Columns["EndTime"].HeaderText = "Окончание смены";
             }

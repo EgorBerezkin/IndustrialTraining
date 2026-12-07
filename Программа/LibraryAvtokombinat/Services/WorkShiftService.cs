@@ -17,7 +17,7 @@ namespace LibraryAvtokombinat.Services
             using (NpgsqlConnection connection = databaseConnection.GetConnection())
             {
                 connection.Open();
-                string query = @"SELECT id, start_time, end_time, driver_id, vehicle_id
+                string query = @"SELECT id, start_time, end_time, driver_id, vehicle_id, route_id
                                     FROM work_shifts
                                     ORDER BY start_time";
 
@@ -33,6 +33,7 @@ namespace LibraryAvtokombinat.Services
                         shift.EndTime = reader.GetDateTime(2);
                         shift.DriverId = reader.GetInt32(3);
                         shift.VehicleId = reader.GetInt32(4);
+                        shift.RouteId = reader.IsDBNull(5) ? (int?)null : reader.GetInt32(5);
 
                         shifts.Add(shift);
                     }
@@ -50,7 +51,7 @@ namespace LibraryAvtokombinat.Services
             {
                 connection.Open();
 
-                string query = @"SELECT id, start_time, end_time, driver_id, vehicle_id
+                string query = @"SELECT id, start_time, end_time, driver_id, vehicle_id, route_id
                                     FROM work_shifts
                                     WHERE start_time::date = @date
                                     ORDER BY start_time";
@@ -68,6 +69,7 @@ namespace LibraryAvtokombinat.Services
                             shift.EndTime = reader.GetDateTime(2);
                             shift.DriverId = reader.GetInt32(3);
                             shift.VehicleId = reader.GetInt32(4);
+                            shift.RouteId = reader.IsDBNull(5) ? (int?)null : reader.GetInt32(5);
 
                             shifts.Add(shift);
                         }
@@ -88,8 +90,8 @@ namespace LibraryAvtokombinat.Services
             using (NpgsqlConnection connection = databaseConnection.GetConnection())
             {
                 connection.Open();
-                string query = @"INSERT INTO work_shifts (start_time, end_time, driver_id, vehicle_id)
-                                    VALUES (@start_time, @end_time, @driver_id, @vehicle_id)";
+                string query = @"INSERT INTO work_shifts (start_time, end_time, driver_id, vehicle_id, route_id)
+                                    VALUES (@start_time, @end_time, @driver_id, @vehicle_id, @route_id)";
 
                 using (NpgsqlCommand command = new NpgsqlCommand(query, connection))
                 {
@@ -97,6 +99,7 @@ namespace LibraryAvtokombinat.Services
                     command.Parameters.AddWithValue("@end_time", shift.EndTime);
                     command.Parameters.AddWithValue("@driver_id", shift.DriverId);
                     command.Parameters.AddWithValue("@vehicle_id", shift.VehicleId);
+                    command.Parameters.AddWithValue("@route_id", shift.RouteId.HasValue ? (object)shift.RouteId.Value : DBNull.Value);
 
                     command.ExecuteNonQuery();
                 }
@@ -114,7 +117,7 @@ namespace LibraryAvtokombinat.Services
             {
                 connection.Open();
                 string query = @"UPDATE work_shifts
-                                    SET start_time = @start_time, end_time = @end_time, driver_id = @driver_id, vehicle_id = @vehicle_id
+                                    SET start_time = @start_time, end_time = @end_time, driver_id = @driver_id, vehicle_id = @vehicle_id, route_id = @route_id
                                     WHERE id = @id";
 
                 using (NpgsqlCommand command = new NpgsqlCommand(query, connection))
@@ -124,6 +127,7 @@ namespace LibraryAvtokombinat.Services
                     command.Parameters.AddWithValue("@end_time", shift.EndTime);
                     command.Parameters.AddWithValue("@driver_id", shift.DriverId);
                     command.Parameters.AddWithValue("@vehicle_id", shift.VehicleId);
+                    command.Parameters.AddWithValue("@route_id", shift.RouteId.HasValue ? (object)shift.RouteId.Value : DBNull.Value);
 
                     command.ExecuteNonQuery();
                 }

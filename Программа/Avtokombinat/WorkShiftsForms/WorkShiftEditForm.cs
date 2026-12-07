@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Windows.Forms;
 using LibraryAvtokombinat.Models;
 using LibraryAvtokombinat.Services;
@@ -11,41 +12,48 @@ namespace Avtokombinat.WorkShiftsForms
         private VehicleService vehicleService = new VehicleService();
         private WorkShiftService workShiftService = new WorkShiftService();
         private ScheduleService scheduleService = new ScheduleService();
+        private RouteService routeService = new RouteService();
 
         private WorkShift currentShift;
 
         public WorkShiftEditForm(WorkShift shift = null)
         {
             InitializeComponent();
-            currentShift = shift;
 
             LoadDrivers();
             LoadVehicles();
+            LoadRoutes();
 
-            if (shift == null)
-            {
-                Text = "Добавление рабочей смены";
-
-                dateTimePickerStart.Value = DateTime.Now;
-                dateTimePickerEnd.Value = DateTime.Now.AddHours(8);
-            }
-            else
+            if (currentShift != null)
             {
                 Text = "Редактирование рабочей смены";
 
-                comboBoxDriver.SelectedValue = shift.DriverId;
-                comboBoxVehicle.SelectedValue = shift.VehicleId;
-                dateTimePickerStart.Value = shift.StartTime;
-                dateTimePickerEnd.Value = shift.EndTime;
+                dateTimePickerStart.Value = currentShift.StartTime;
+                dateTimePickerEnd.Value = currentShift.EndTime;
+
+                comboBoxDriver.SelectedValue = currentShift.DriverId;
+                comboBoxVehicle.SelectedValue = currentShift.VehicleId;
+
+                if (currentShift.RouteId.HasValue)
+                    comboBoxRoute.SelectedValue = currentShift.RouteId.Value;
+                else
+                    comboBoxRoute.SelectedIndex = -1;
+            }
+            else
+            {
+                Text = "Добавление рабочей смены";
             }
         }
 
         // Загрузка водителей
         private void LoadDrivers()
         {
-            comboBoxDriver.DataSource = driverService.GetAllDrivers();
-            comboBoxDriver.DisplayMember = "FullName";
+            List<Driver> drivers = driverService.GetAllDrivers();
+            comboBoxDriver.DataSource = null;
+            comboBoxDriver.DisplayMember = "FIO";
             comboBoxDriver.ValueMember = "Id";
+            comboBoxDriver.DataSource = drivers;
+            comboBoxDriver.DropDownStyle = ComboBoxStyle.DropDownList;
         }
 
         // Загрузка автомобилей
@@ -56,6 +64,14 @@ namespace Avtokombinat.WorkShiftsForms
             comboBoxVehicle.ValueMember = "Id";
         }
 
+        // Загрузка маршрутов
+        private void LoadRoutes()
+        {
+            comboBoxRoute.DataSource = routeService.GetAllRoutes();
+            comboBoxRoute.DisplayMember = "Name";
+            comboBoxRoute.ValueMember = "Id";
+            comboBoxRoute.DropDownStyle = ComboBoxStyle.DropDownList;
+        }
         private void buttonSave_Click(object sender, EventArgs e)
         {
             if (comboBoxDriver.SelectedValue == null || comboBoxVehicle.SelectedValue == null)
@@ -70,7 +86,10 @@ namespace Avtokombinat.WorkShiftsForms
 
             shift.DriverId =  Convert.ToInt32(comboBoxDriver.SelectedValue);
             shift.VehicleId = Convert.ToInt32(comboBoxVehicle.SelectedValue);
-            shift.StartTime = dateTimePickerStart.Value;
+            if (comboBoxRoute.SelectedValue != null)
+                shift.RouteId = Convert.ToInt32(comboBoxRoute.SelectedValue);
+            else
+                shift.RouteId = null; shift.StartTime = dateTimePickerStart.Value;
             shift.EndTime = dateTimePickerEnd.Value;
 
             if (shift.EndTime <= shift.StartTime)
