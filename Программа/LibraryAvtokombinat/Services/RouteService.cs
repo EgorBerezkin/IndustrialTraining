@@ -112,13 +112,109 @@ namespace LibraryAvtokombinat.Services
             using (NpgsqlConnection connection = databaseConnection.GetConnection())
             {
                 connection.Open();
-                string query = @"DELETE FROM routes
-                                    WHERE id = @id";
-
-                using (NpgsqlCommand command = new NpgsqlCommand(query, connection))
+                using (NpgsqlTransaction transaction = connection.BeginTransaction())
                 {
-                    command.Parameters.AddWithValue("@id", id);
-                    command.ExecuteNonQuery();
+                    try
+                    {
+                        string deletePointsQuery = "DELETE FROM route_points WHERE route_id = @id";
+                        using (NpgsqlCommand command = new NpgsqlCommand(deletePointsQuery, connection, transaction))
+                        {
+                            command.Parameters.AddWithValue("@id", id);
+                            command.ExecuteNonQuery();
+                        }
+                        string deleteRouteQuery = "DELETE FROM routes WHERE id = @id";
+                        using (NpgsqlCommand command = new NpgsqlCommand(deleteRouteQuery, connection, transaction))
+                        {
+                            command.Parameters.AddWithValue("@id", id);
+                            command.ExecuteNonQuery();
+                        }
+                        transaction.Commit();
+                    }
+                    catch
+                    {
+                        transaction.Rollback();
+                        throw;
+                    }
+                }
+            }
+        }
+        public int SaveRoute(string routeName, List<RoutePoint> points, int? routeId = null)
+        {
+            if (string.IsNullOrWhiteSpace(routeName))
+                throw new ArgumentException("Введите название маршрута.");
+            if (points == null || points.Count < 2)
+                throw new ArgumentException("Маршрут должен содержать минимум две точки.");
+
+            using (NpgsqlConnection connection = databaseConnection.GetConnection())
+            {
+                connection.Open();
+                using (NpgsqlTransaction transaction = connection.BeginTransaction())
+                {
+                    try
+                    {
+                        int currentRouteId;
+                        if (routeId.HasValue)
+                        {
+                            // Изменение маршрута
+                            string updateQuery = @"UPDATE routes
+                                                    SET name = @name
+                                                    WHERE id = @id";
+
+                            using (NpgsqlCommand command = new NpgsqlCommand(updateQuery, connection, transaction))
+                            {
+                                command.Parameters.AddWithValue("@id", routeId.Value);
+                                command.Parameters.AddWithValue("@name", routeName.Trim());
+                                command.ExecuteNonQuery();
+                            }
+                            currentRouteId = routeId.Value;
+
+                            // Удаление старых точек маршрута
+                            string deleteQuery = @"DELETE FROM route_points
+                                                    WHERE route_id = @route_id";
+
+                            using (NpgsqlCommand command = new NpgsqlCommand(deleteQuery, connection, transaction))
+                            {
+                                command.Parameters.AddWithValue("@route_id", currentRouteId);
+                                command.ExecuteNonQuery();
+                            }
+                        }
+                        else
+                        {
+                            // Создание маршрута
+                            string insertQuery = @"INSERT INTO routes (name)
+                                                    VALUES (@name)
+                                                    RETURNING id";
+
+                            using (NpgsqlCommand command = new NpgsqlCommand(insertQuery, connection, transaction))
+                            {
+                                command.Parameters.AddWithValue("@name", routeName.Trim());
+                                currentRouteId = Convert.ToInt32(command.ExecuteScalar());
+                            }
+                        }
+                        // Добавление точек маршрута
+                        string pointQuery = @"INSERT INTO route_points (route_id, city_name, point_name, point_type_id, sequence_number)
+                                                VALUES (@route_id, @city_name, @point_name, @point_type_id, @sequence_number)";
+
+                        foreach (RoutePoint point in points)
+                        {
+                            using (NpgsqlCommand command = new NpgsqlCommand(pointQuery, connection, transaction))
+                            {
+                                command.Parameters.AddWithValue("@route_id", currentRouteId);
+                                command.Parameters.AddWithValue("@city_name", point.CityName);
+                                command.Parameters.AddWithValue("@point_name", point.PointName);
+                                command.Parameters.AddWithValue("@point_type_id", point.PointTypeId);
+                                command.Parameters.AddWithValue("@sequence_number", point.SequenceNumber);
+                                command.ExecuteNonQuery();
+                            }
+                        }
+                        transaction.Commit();
+                        return currentRouteId;
+                    }
+                    catch
+                    {
+                        transaction.Rollback();
+                        throw;
+                    }
                 }
             }
         }

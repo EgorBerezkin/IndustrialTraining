@@ -115,6 +115,24 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RoutesForms\RouteEditForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RoutesForms\RouteEditForm.Designer.cs">
+      <DependentUpon>RouteEditForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RoutesForms\RouteForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RoutesForms\RouteForm.Designer.cs">
+      <DependentUpon>RouteForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RoutesForms\RoutePointEditForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RoutesForms\RoutePointEditForm.Designer.cs">
+      <DependentUpon>RoutePointEditForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="SchedulesForms\ScheduleForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -163,6 +181,15 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="RoutesForms\RouteEditForm.resx">
+      <DependentUpon>RouteEditForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RoutesForms\RouteForm.resx">
+      <DependentUpon>RouteForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RoutesForms\RoutePointEditForm.resx">
+      <DependentUpon>RoutePointEditForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="SchedulesForms\ScheduleForm.resx">
       <DependentUpon>ScheduleForm.cs</DependentUpon>
     </EmbeddedResource>

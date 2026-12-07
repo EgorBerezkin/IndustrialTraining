@@ -35,8 +35,9 @@
             this.buttonDrivers = new System.Windows.Forms.Button();
             this.buttonHome = new System.Windows.Forms.Button();
             this.panelContent = new System.Windows.Forms.Panel();
-            this.labelWelcome = new System.Windows.Forms.Label();
             this.labelDescription = new System.Windows.Forms.Label();
+            this.labelWelcome = new System.Windows.Forms.Label();
+            this.buttonRoutes = new System.Windows.Forms.Button();
             this.panelMenu.SuspendLayout();
             this.panelContent.SuspendLayout();
             this.SuspendLayout();
@@ -44,6 +45,7 @@
             // panelMenu
             // 
             this.panelMenu.BackColor = System.Drawing.SystemColors.ActiveCaption;
+            this.panelMenu.Controls.Add(this.buttonRoutes);
             this.panelMenu.Controls.Add(this.buttonSchedule);
             this.panelMenu.Controls.Add(this.buttonShifts);
             this.panelMenu.Controls.Add(this.buttonVehicles);
@@ -56,7 +58,7 @@
             // 
             // buttonSchedule
             // 
-            this.buttonSchedule.Location = new System.Drawing.Point(14, 280);
+            this.buttonSchedule.Location = new System.Drawing.Point(14, 369);
             this.buttonSchedule.Name = "buttonSchedule";
             this.buttonSchedule.Size = new System.Drawing.Size(167, 59);
             this.buttonSchedule.TabIndex = 4;
@@ -65,7 +67,7 @@
             // 
             // buttonShifts
             // 
-            this.buttonShifts.Location = new System.Drawing.Point(14, 215);
+            this.buttonShifts.Location = new System.Drawing.Point(14, 304);
             this.buttonShifts.Name = "buttonShifts";
             this.buttonShifts.Size = new System.Drawing.Size(167, 59);
             this.buttonShifts.TabIndex = 3;
@@ -106,17 +108,8 @@
             this.panelContent.Controls.Add(this.labelWelcome);
             this.panelContent.Location = new System.Drawing.Point(232, 69);
             this.panelContent.Name = "panelContent";
-            this.panelContent.Size = new System.Drawing.Size(636, 443);
+            this.panelContent.Size = new System.Drawing.Size(811, 443);
             this.panelContent.TabIndex = 1;
-            // 
-            // labelWelcome
-            // 
-            this.labelWelcome.Location = new System.Drawing.Point(112, 171);
-            this.labelWelcome.Name = "labelWelcome";
-            this.labelWelcome.Size = new System.Drawing.Size(270, 38);
-            this.labelWelcome.TabIndex = 0;
-            this.labelWelcome.Text = "Добро пожаловать в Автокомбинат!";
-            this.labelWelcome.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // labelDescription
             // 
@@ -127,11 +120,29 @@
             this.labelDescription.Text = "Программа автоматизации составления графика работы водителей";
             this.labelDescription.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
+            // labelWelcome
+            // 
+            this.labelWelcome.Location = new System.Drawing.Point(112, 171);
+            this.labelWelcome.Name = "labelWelcome";
+            this.labelWelcome.Size = new System.Drawing.Size(270, 38);
+            this.labelWelcome.TabIndex = 0;
+            this.labelWelcome.Text = "Добро пожаловать в Автокомбинат!";
+            this.labelWelcome.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // buttonRoutes
+            // 
+            this.buttonRoutes.Location = new System.Drawing.Point(14, 215);
+            this.buttonRoutes.Name = "buttonRoutes";
+            this.buttonRoutes.Size = new System.Drawing.Size(167, 59);
+            this.buttonRoutes.TabIndex = 5;
+            this.buttonRoutes.Text = "Маршруты";
+            this.buttonRoutes.UseVisualStyleBackColor = true;
+            // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(908, 565);
+            this.ClientSize = new System.Drawing.Size(1078, 565);
             this.Controls.Add(this.panelContent);
             this.Controls.Add(this.panelMenu);
             this.Name = "MainForm";
@@ -153,6 +164,7 @@
         private System.Windows.Forms.Button buttonShifts;
         private System.Windows.Forms.Label labelDescription;
         private System.Windows.Forms.Label labelWelcome;
+        private System.Windows.Forms.Button buttonRoutes;
     }
 }
 

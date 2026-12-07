@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Avtokombinat.DriversForms;
+using Avtokombinat.RoutesForms;
 using LibraryAvtokombinat;
 
 namespace Avtokombinat
@@ -25,6 +26,7 @@ namespace Avtokombinat
             buttonVehicles.Click += (s, e) => OpenForm(new VehicleForm());
             buttonShifts.Click += (s, e) => OpenForm(new WorkShiftForm());
             buttonSchedule.Click += (s, e) => OpenForm(new ScheduleForm());
+            buttonRoutes.Click += (s, e) => OpenForm(new RouteForm());
         }
 
         // Открытие формы внутри рабочей панели
