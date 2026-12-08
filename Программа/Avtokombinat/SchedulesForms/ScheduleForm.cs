@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 using Avtokombinat.WorkShiftsForms;
@@ -18,6 +19,7 @@ namespace Avtokombinat
         private RouteService routeService = new RouteService();
         private DateTime weekStart;
         private int? selectedShiftId = null;
+        private DataGridView selectedGrid = null;
 
         public ScheduleForm()
         {
@@ -60,6 +62,8 @@ namespace Avtokombinat
             grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             grid.RowHeadersVisible = false;
+            grid.DefaultCellStyle.SelectionBackColor = Color.Yellow;
+            grid.DefaultCellStyle.SelectionForeColor = Color.Black;
         }
         // Загрузка всей недели
         private void LoadWeek()
@@ -91,6 +95,8 @@ namespace Avtokombinat
                 MessageBox.Show("Ошибка загрузки графика: " + ex.Message, "Ошибка",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+            selectedShiftId = null;
+ 
         }
 
         // Загрузка смен конкретного дня
@@ -120,9 +126,29 @@ namespace Avtokombinat
         // Выбор смены в любой таблице
         private void SelectShift(DataGridView grid)
         {
-            if (grid.CurrentRow == null || grid.CurrentRow.Cells["Id"].Value == null)
+            // Снимаем выделение с предыдущей таблицы
+            if (selectedGrid != null && selectedGrid != grid)
+            {
+                selectedGrid.ClearSelection();
+            }
+
+            // Запоминаем текущую таблицу
+            selectedGrid = grid;
+
+            if (grid.CurrentRow == null ||
+                grid.CurrentRow.Cells["Id"].Value == null)
+            {
+                selectedShiftId = null;
                 return;
-            selectedShiftId = Convert.ToInt32(grid.CurrentRow.Cells["Id"].Value);
+            }
+
+            // Запоминаем ID выбранной смены
+            selectedShiftId = Convert.ToInt32(
+                grid.CurrentRow.Cells["Id"].Value);
+
+            // Выделяем только выбранную строку
+            grid.ClearSelection();
+            grid.CurrentRow.Selected = true;
         }
 
         private void buttonPreviousWeek_Click(object sender, EventArgs e)
@@ -167,6 +193,8 @@ namespace Avtokombinat
                 {
                     selectedShiftId = null;
                     LoadWeek();
+                    selectedShiftId = null;
+                    selectedGrid = null;
                 }
             }
         }
@@ -198,6 +226,8 @@ namespace Avtokombinat
                     MessageBox.Show("Рабочая смена успешно удалена.");
                     selectedShiftId = null;
                     LoadWeek();
+                    selectedShiftId = null;
+                    selectedGrid = null;
                 }
                 catch (Exception ex)
                 {
