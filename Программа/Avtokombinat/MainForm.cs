@@ -60,6 +60,9 @@ namespace Avtokombinat
 
             panelContent.Controls.Add(labelWelcome);
             panelContent.Controls.Add(labelDescription);
+            panelContent.Controls.Add(labelDescription1);
+            panelContent.Controls.Add(labelDescription2);
+            panelContent.Controls.Add(labelDescription3);
         }
     }
 }

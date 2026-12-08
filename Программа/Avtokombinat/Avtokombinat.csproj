@@ -202,6 +202,7 @@
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
     </Compile>
     <EmbeddedResource Include="RoutesForms\RouteEditForm.resx">
       <DependentUpon>RouteEditForm.cs</DependentUpon>
@@ -246,6 +247,9 @@
       <Project>{75db0e81-5190-49cf-8363-d584ec637251}</Project>
       <Name>LibraryAvtokombinat</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\avtobus.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

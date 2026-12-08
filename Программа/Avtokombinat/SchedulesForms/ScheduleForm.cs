@@ -25,8 +25,7 @@ namespace Avtokombinat
         public ScheduleForm()
         {
             InitializeComponent();
-            LoadWeek();
-
+            
             dataGridViewMonday.CellClick += (s, e) => SelectShift(dataGridViewMonday);
             dataGridViewTuesday.CellClick += (s, e) => SelectShift(dataGridViewTuesday);
             dataGridViewWednesday.CellClick += (s, e) => SelectShift(dataGridViewWednesday);
@@ -45,6 +44,8 @@ namespace Avtokombinat
             ConfigureGrid(dataGridViewFriday);
             ConfigureGrid(dataGridViewSaturday);
             ConfigureGrid(dataGridViewSunday);
+
+            LoadWeek();
         }
 
         // Получение даты понедельника
@@ -95,6 +96,7 @@ namespace Avtokombinat
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             selectedShiftId = null;
+            selectedGrid = null;
         }
         // Загрузка смен конкретного дня
         private void LoadDay(DataGridView grid, DateTime date, List<WorkShift> shifts, List<Driver> drivers, List<Vehicle> vehicles, List<Route> routes)
