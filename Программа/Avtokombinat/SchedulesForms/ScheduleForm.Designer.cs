@@ -58,6 +58,7 @@
             this.buttonAddShift = new System.Windows.Forms.Button();
             this.buttonEditShift = new System.Windows.Forms.Button();
             this.buttonDeleteShift = new System.Windows.Forms.Button();
+            this.buttonExportExcel = new System.Windows.Forms.Button();
             this.panelWeekNavigation.SuspendLayout();
             this.panelFlowLayoutDays.SuspendLayout();
             this.panelSunday.SuspendLayout();
@@ -89,6 +90,7 @@
             // panelWeekNavigation
             // 
             this.panelWeekNavigation.BackColor = System.Drawing.Color.Snow;
+            this.panelWeekNavigation.Controls.Add(this.buttonExportExcel);
             this.panelWeekNavigation.Controls.Add(this.buttonDeleteShift);
             this.panelWeekNavigation.Controls.Add(this.buttonEditShift);
             this.panelWeekNavigation.Controls.Add(this.buttonAddShift);
@@ -383,9 +385,9 @@
             // 
             // buttonAddShift
             // 
-            this.buttonAddShift.Location = new System.Drawing.Point(34, 154);
+            this.buttonAddShift.Location = new System.Drawing.Point(34, 146);
             this.buttonAddShift.Name = "buttonAddShift";
-            this.buttonAddShift.Size = new System.Drawing.Size(111, 41);
+            this.buttonAddShift.Size = new System.Drawing.Size(117, 49);
             this.buttonAddShift.TabIndex = 4;
             this.buttonAddShift.Text = "Добавить смену";
             this.buttonAddShift.UseVisualStyleBackColor = true;
@@ -393,9 +395,9 @@
             // 
             // buttonEditShift
             // 
-            this.buttonEditShift.Location = new System.Drawing.Point(157, 154);
+            this.buttonEditShift.Location = new System.Drawing.Point(157, 146);
             this.buttonEditShift.Name = "buttonEditShift";
-            this.buttonEditShift.Size = new System.Drawing.Size(111, 41);
+            this.buttonEditShift.Size = new System.Drawing.Size(122, 49);
             this.buttonEditShift.TabIndex = 5;
             this.buttonEditShift.Text = "Изменить смену";
             this.buttonEditShift.UseVisualStyleBackColor = true;
@@ -403,13 +405,23 @@
             // 
             // buttonDeleteShift
             // 
-            this.buttonDeleteShift.Location = new System.Drawing.Point(285, 154);
+            this.buttonDeleteShift.Location = new System.Drawing.Point(285, 146);
             this.buttonDeleteShift.Name = "buttonDeleteShift";
-            this.buttonDeleteShift.Size = new System.Drawing.Size(111, 41);
+            this.buttonDeleteShift.Size = new System.Drawing.Size(120, 49);
             this.buttonDeleteShift.TabIndex = 6;
             this.buttonDeleteShift.Text = "Удалить смену";
             this.buttonDeleteShift.UseVisualStyleBackColor = true;
             this.buttonDeleteShift.Click += new System.EventHandler(this.buttonDeleteShift_Click);
+            // 
+            // buttonExportExcel
+            // 
+            this.buttonExportExcel.Location = new System.Drawing.Point(500, 146);
+            this.buttonExportExcel.Name = "buttonExportExcel";
+            this.buttonExportExcel.Size = new System.Drawing.Size(139, 49);
+            this.buttonExportExcel.TabIndex = 7;
+            this.buttonExportExcel.Text = "Экспорт в Excel";
+            this.buttonExportExcel.UseVisualStyleBackColor = true;
+            this.buttonExportExcel.Click += new System.EventHandler(this.buttonExportExcel_Click);
             // 
             // ScheduleForm
             // 
@@ -481,5 +493,6 @@
         private System.Windows.Forms.Button buttonAddShift;
         private System.Windows.Forms.Button buttonDeleteShift;
         private System.Windows.Forms.Button buttonEditShift;
+        private System.Windows.Forms.Button buttonExportExcel;
     }
 }

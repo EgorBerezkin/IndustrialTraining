@@ -5,6 +5,7 @@ using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 using Avtokombinat.WorkShiftsForms;
+using ClosedXML.Excel;
 using LibraryAvtokombinat.Models;
 using LibraryAvtokombinat.Services;
 
@@ -72,7 +73,6 @@ namespace Avtokombinat
             {
                 DateTime weekEnd = weekStart.AddDays(6);
                 labelWeekRange.Text = weekStart.ToString("dd.MM.yyyy") + " — " + weekEnd.ToString("dd.MM.yyyy");
-
                 // Получаем все рабочие смены
                 allShifts = workShiftService.GetAllShifts();
                 List<WorkShift> shifts = allShifts;
@@ -80,7 +80,6 @@ namespace Avtokombinat
                 List<Driver> drivers = driverService.GetAllDrivers();
                 List<Vehicle> vehicles = vehicleService.GetAllVehicles();
                 List<Route> routes = routeService.GetAllRoutes();
-
                 // Загружаем каждый день недели
                 LoadDay(dataGridViewMonday, weekStart, shifts, drivers, vehicles, routes);
                 LoadDay(dataGridViewTuesday, weekStart.AddDays(1), shifts, drivers, vehicles, routes);
@@ -96,9 +95,7 @@ namespace Avtokombinat
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             selectedShiftId = null;
- 
         }
-
         // Загрузка смен конкретного дня
         private void LoadDay(DataGridView grid, DateTime date, List<WorkShift> shifts, List<Driver> drivers, List<Vehicle> vehicles, List<Route> routes)
         {
@@ -131,24 +128,119 @@ namespace Avtokombinat
             {
                 selectedGrid.ClearSelection();
             }
-
             // Запоминаем текущую таблицу
             selectedGrid = grid;
-
-            if (grid.CurrentRow == null ||
-                grid.CurrentRow.Cells["Id"].Value == null)
+            if (grid.CurrentRow == null || grid.CurrentRow.Cells["Id"].Value == null)
             {
                 selectedShiftId = null;
                 return;
             }
-
             // Запоминаем ID выбранной смены
-            selectedShiftId = Convert.ToInt32(
-                grid.CurrentRow.Cells["Id"].Value);
-
+            selectedShiftId = Convert.ToInt32(grid.CurrentRow.Cells["Id"].Value);
             // Выделяем только выбранную строку
             grid.ClearSelection();
             grid.CurrentRow.Selected = true;
+        }
+        private void ExportToExcel()
+        {
+            try
+            {
+                // Получаем данные
+                List<WorkShift> shifts = workShiftService.GetAllShifts();
+                List<Driver> drivers = driverService.GetAllDrivers();
+                List<Vehicle> vehicles = vehicleService.GetAllVehicles();
+                List<Route> routes = routeService.GetAllRoutes();
+
+                using (XLWorkbook workbook = new XLWorkbook())
+                {
+                    var worksheet = workbook.Worksheets.Add("График работы");
+                    // Заголовок
+                    worksheet.Cell(1, 1).Value = "График работы водителей";
+                    worksheet.Range(1, 1, 1, 6).Merge();
+                    worksheet.Cell(1, 1).Style.Font.Bold = true;
+                    worksheet.Cell(1, 1).Style.Font.FontSize = 16;
+                    worksheet.Cell(1, 1).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                    // Период недели
+                    worksheet.Cell(2, 1).Value = "Период: " + weekStart.ToString("dd.MM.yyyy") + " — " + weekStart.AddDays(6).ToString("dd.MM.yyyy");
+                    worksheet.Range(2, 1, 2, 6).Merge();
+                    // Заголовки столбцов
+                    string[] headers = { "День недели", "Водитель", "Автомобиль", "Маршрут", "Начало смены", "Окончание смены" };
+                    for (int i = 0; i < headers.Length; i++)
+                    {
+                        worksheet.Cell(4, i + 1).Value = headers[i];
+                    }
+                    // Оформление заголовков
+                    var headerRange = worksheet.Range(4, 1, 4, 6);
+                    headerRange.Style.Font.Bold = true;
+                    headerRange.Style.Fill.BackgroundColor = XLColor.LightGray;
+                    headerRange.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                    // Заполнение данными
+                    int row = 5;
+                    for (int day = 0; day < 7; day++)
+                    {
+                        DateTime date = weekStart.AddDays(day);
+                        var dayShifts = shifts
+                            .Where(s => s.StartTime.Date == date.Date)
+                            .OrderBy(s => s.StartTime)
+                            .ToList();
+
+                        int startRow = row;
+                        int rowsCount = dayShifts.Count > 0 ? dayShifts.Count : 1;
+                        foreach (WorkShift shift in dayShifts)
+                        {
+                            Driver driver = drivers.FirstOrDefault(d => d.Id == shift.DriverId);
+                            Vehicle vehicle = vehicles.FirstOrDefault(v => v.Id == shift.VehicleId);
+                            Route route = routes.FirstOrDefault(r => shift.RouteId.HasValue && r.Id == shift.RouteId.Value);
+
+                            worksheet.Cell(row, 2).Value = driver != null ? driver.FIO : "Не найден";
+                            worksheet.Cell(row, 3).Value = vehicle != null ? vehicle.Brand + " (" + vehicle.RegistrationNumber + ")" : "Не найден";
+                            worksheet.Cell(row, 4).Value = route != null ? route.Name : "Не указан";
+                            worksheet.Cell(row, 5).Value = shift.StartTime.ToString("HH:mm");
+                            worksheet.Cell(row, 6).Value = shift.EndTime.ToString("HH:mm");
+                            row++;
+                        }
+                        // Записываем название дня недели
+                        worksheet.Cell(startRow, 1).Value = date.ToString("dddd");
+                        // Объединяем ячейки, если смен больше одной
+                        if (rowsCount > 1)
+                        {
+                            worksheet.Range(startRow, 1, startRow + rowsCount - 1, 1).Merge();
+                        }
+                        // Выравниваем название дня по центру
+                        worksheet.Cell(startRow, 1).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                        worksheet.Cell(startRow, 1).Style.Alignment.Vertical = XLAlignmentVerticalValues.Center;
+                        // Для дня без смен переходим на следующую строку
+                        if (dayShifts.Count == 0)
+                        {
+                            row++;
+                        }
+                    }
+                    // Границы таблицы
+                    if (row > 5)
+                    {
+                        var tableRange = worksheet.Range(4, 1, row - 1, 6);
+                        tableRange.Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                        tableRange.Style.Border.InsideBorder = XLBorderStyleValues.Thin;
+                    }
+                    // Автоматическая ширина столбцов
+                    worksheet.Columns().AdjustToContents();
+                    // Сохранение файла
+                    SaveFileDialog saveDialog = new SaveFileDialog();
+                    saveDialog.Filter = "Excel файл (*.xlsx)|*.xlsx";
+                    saveDialog.FileName = "График работы " + weekStart.ToString("dd.MM.yyyy") + ".xlsx";
+                    if (saveDialog.ShowDialog() == DialogResult.OK)
+                    {
+                        workbook.SaveAs(saveDialog.FileName);
+                        MessageBox.Show("График успешно экспортирован в Excel!", "Экспорт",
+                            MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Ошибка экспорта: " + ex.Message, "Ошибка",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void buttonPreviousWeek_Click(object sender, EventArgs e)
@@ -235,6 +327,11 @@ namespace Avtokombinat
                         MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
+        }
+
+        private void buttonExportExcel_Click(object sender, EventArgs e)
+        {
+            ExportToExcel();
         }
     }
 }
