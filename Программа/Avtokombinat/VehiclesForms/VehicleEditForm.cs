@@ -15,7 +15,7 @@ namespace Avtokombinat.VehiclesForms
             if (vehicle == null)
             {
                 Vehicle = new Vehicle();
-                Text = "Добавление автомобиля";
+                labelTitle.Text = "Добавление автомобиля";
             }
             else
             {
@@ -27,7 +27,7 @@ namespace Avtokombinat.VehiclesForms
                 };
                 textBoxBrand.Text = Vehicle.Brand;
                 textBoxRegistrationNumber.Text = Vehicle.RegistrationNumber;
-                Text = "Редактирование автомобиля";
+                labelTitle.Text = "Редактирование автомобиля";
             }
         }
 

@@ -34,7 +34,7 @@
             this.buttonAdd = new System.Windows.Forms.Button();
             this.dataGridViewDrivers = new System.Windows.Forms.DataGridView();
             this.labelTitle = new System.Windows.Forms.Label();
-            this.label1 = new System.Windows.Forms.Label();
+            this.labelPolosa = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewDrivers)).BeginInit();
             this.SuspendLayout();
             // 
@@ -104,15 +104,15 @@
             this.labelTitle.TabIndex = 5;
             this.labelTitle.Text = "Водители";
             // 
-            // label1
+            // labelPolosa
             // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Franklin Gothic Heavy", 25.8F, System.Drawing.FontStyle.Italic);
-            this.label1.Location = new System.Drawing.Point(12, 48);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(1582, 50);
-            this.label1.TabIndex = 10;
-            this.label1.Text = "---------------------------------------------------------------------------------" +
+            this.labelPolosa.AutoSize = true;
+            this.labelPolosa.Font = new System.Drawing.Font("Franklin Gothic Heavy", 25.8F, System.Drawing.FontStyle.Italic);
+            this.labelPolosa.Location = new System.Drawing.Point(12, 48);
+            this.labelPolosa.Name = "labelPolosa";
+            this.labelPolosa.Size = new System.Drawing.Size(1582, 50);
+            this.labelPolosa.TabIndex = 10;
+            this.labelPolosa.Text = "---------------------------------------------------------------------------------" +
     "-------------------------------------------------";
             // 
             // DriverForm
@@ -126,7 +126,7 @@
             this.Controls.Add(this.buttonAdd);
             this.Controls.Add(this.dataGridViewDrivers);
             this.Controls.Add(this.labelTitle);
-            this.Controls.Add(this.label1);
+            this.Controls.Add(this.labelPolosa);
             this.Font = new System.Drawing.Font("Franklin Gothic Medium Cond", 10.8F);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
@@ -145,6 +145,6 @@
         private System.Windows.Forms.Button buttonAdd;
         private System.Windows.Forms.DataGridView dataGridViewDrivers;
         private System.Windows.Forms.Label labelTitle;
-        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label labelPolosa;
     }
 }

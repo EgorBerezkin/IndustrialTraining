@@ -1,11 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using Avtokombinat.VehiclesForms;
 using LibraryAvtokombinat.Models;
@@ -28,7 +21,17 @@ namespace Avtokombinat
         {
             try
             {
+                dataGridViewVehicles.DataSource = null;
                 dataGridViewVehicles.DataSource = vehicleService.GetAllVehicles();
+
+                if (dataGridViewVehicles.Columns["ID"] != null)
+                    dataGridViewVehicles.Columns["ID"].HeaderText = "Номер";
+
+                if (dataGridViewVehicles.Columns["Brand"] != null)
+                    dataGridViewVehicles.Columns["Brand"].HeaderText = "Марка";
+
+                if (dataGridViewVehicles.Columns["RegistrationNumber"] != null)
+                    dataGridViewVehicles.Columns["RegistrationNumber"].HeaderText = "Регистрационный номер";
             }
             catch (Exception ex)
             {
