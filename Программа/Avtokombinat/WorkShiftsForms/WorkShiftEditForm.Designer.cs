@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(WorkShiftEditForm));
             this.labelDriver = new System.Windows.Forms.Label();
             this.labelVehicle = new System.Windows.Forms.Label();
             this.labelStart = new System.Windows.Forms.Label();
@@ -40,85 +41,96 @@
             this.buttonCancel = new System.Windows.Forms.Button();
             this.labelRoute = new System.Windows.Forms.Label();
             this.comboBoxRoute = new System.Windows.Forms.ComboBox();
+            this.labelTitle = new System.Windows.Forms.Label();
+            this.labelPolosa = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // labelDriver
             // 
             this.labelDriver.AutoSize = true;
-            this.labelDriver.Location = new System.Drawing.Point(13, 13);
+            this.labelDriver.Location = new System.Drawing.Point(15, 72);
+            this.labelDriver.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelDriver.Name = "labelDriver";
-            this.labelDriver.Size = new System.Drawing.Size(70, 16);
+            this.labelDriver.Size = new System.Drawing.Size(93, 29);
             this.labelDriver.TabIndex = 0;
             this.labelDriver.Text = "Водитель";
             // 
             // labelVehicle
             // 
             this.labelVehicle.AutoSize = true;
-            this.labelVehicle.Location = new System.Drawing.Point(13, 55);
+            this.labelVehicle.Location = new System.Drawing.Point(15, 118);
+            this.labelVehicle.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelVehicle.Name = "labelVehicle";
-            this.labelVehicle.Size = new System.Drawing.Size(87, 16);
+            this.labelVehicle.Size = new System.Drawing.Size(118, 29);
             this.labelVehicle.TabIndex = 1;
             this.labelVehicle.Text = "Автомобиль";
             // 
             // labelStart
             // 
             this.labelStart.AutoSize = true;
-            this.labelStart.Location = new System.Drawing.Point(13, 143);
+            this.labelStart.Location = new System.Drawing.Point(15, 217);
+            this.labelStart.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelStart.Name = "labelStart";
-            this.labelStart.Size = new System.Drawing.Size(101, 16);
+            this.labelStart.Size = new System.Drawing.Size(139, 29);
             this.labelStart.TabIndex = 3;
             this.labelStart.Text = "Начало смены";
             // 
             // labelEnd
             // 
             this.labelEnd.AutoSize = true;
-            this.labelEnd.Location = new System.Drawing.Point(13, 187);
+            this.labelEnd.Location = new System.Drawing.Point(16, 261);
+            this.labelEnd.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelEnd.Name = "labelEnd";
-            this.labelEnd.Size = new System.Drawing.Size(124, 16);
+            this.labelEnd.Size = new System.Drawing.Size(173, 29);
             this.labelEnd.TabIndex = 4;
             this.labelEnd.Text = "Окончание смены";
             // 
             // comboBoxDriver
             // 
             this.comboBoxDriver.FormattingEnabled = true;
-            this.comboBoxDriver.Location = new System.Drawing.Point(143, 13);
+            this.comboBoxDriver.Location = new System.Drawing.Point(164, 69);
+            this.comboBoxDriver.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.comboBoxDriver.Name = "comboBoxDriver";
-            this.comboBoxDriver.Size = new System.Drawing.Size(200, 24);
+            this.comboBoxDriver.Size = new System.Drawing.Size(280, 37);
             this.comboBoxDriver.TabIndex = 5;
             // 
             // comboBoxVehicle
             // 
             this.comboBoxVehicle.FormattingEnabled = true;
-            this.comboBoxVehicle.Location = new System.Drawing.Point(143, 55);
+            this.comboBoxVehicle.Location = new System.Drawing.Point(164, 118);
+            this.comboBoxVehicle.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.comboBoxVehicle.Name = "comboBoxVehicle";
-            this.comboBoxVehicle.Size = new System.Drawing.Size(200, 24);
+            this.comboBoxVehicle.Size = new System.Drawing.Size(280, 37);
             this.comboBoxVehicle.TabIndex = 6;
             // 
             // dateTimePickerStart
             // 
             this.dateTimePickerStart.CustomFormat = "dd.MM.yyyy HH:mm";
             this.dateTimePickerStart.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dateTimePickerStart.Location = new System.Drawing.Point(143, 138);
+            this.dateTimePickerStart.Location = new System.Drawing.Point(165, 217);
+            this.dateTimePickerStart.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.dateTimePickerStart.Name = "dateTimePickerStart";
             this.dateTimePickerStart.ShowUpDown = true;
-            this.dateTimePickerStart.Size = new System.Drawing.Size(200, 22);
+            this.dateTimePickerStart.Size = new System.Drawing.Size(279, 34);
             this.dateTimePickerStart.TabIndex = 8;
             // 
             // dateTimePickerEnd
             // 
             this.dateTimePickerEnd.CustomFormat = "dd.MM.yyyy HH:mm";
             this.dateTimePickerEnd.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dateTimePickerEnd.Location = new System.Drawing.Point(143, 181);
+            this.dateTimePickerEnd.Location = new System.Drawing.Point(164, 261);
+            this.dateTimePickerEnd.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.dateTimePickerEnd.Name = "dateTimePickerEnd";
             this.dateTimePickerEnd.ShowUpDown = true;
-            this.dateTimePickerEnd.Size = new System.Drawing.Size(200, 22);
+            this.dateTimePickerEnd.Size = new System.Drawing.Size(280, 34);
             this.dateTimePickerEnd.TabIndex = 9;
             // 
             // buttonSave
             // 
-            this.buttonSave.Location = new System.Drawing.Point(86, 246);
+            this.buttonSave.Location = new System.Drawing.Point(180, 305);
+            this.buttonSave.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.buttonSave.Name = "buttonSave";
-            this.buttonSave.Size = new System.Drawing.Size(86, 39);
+            this.buttonSave.Size = new System.Drawing.Size(128, 42);
             this.buttonSave.TabIndex = 10;
             this.buttonSave.Text = "Сохранить";
             this.buttonSave.UseVisualStyleBackColor = true;
@@ -126,20 +138,22 @@
             // 
             // buttonCancel
             // 
-            this.buttonCancel.Location = new System.Drawing.Point(192, 246);
+            this.buttonCancel.Location = new System.Drawing.Point(316, 305);
+            this.buttonCancel.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.buttonCancel.Name = "buttonCancel";
-            this.buttonCancel.Size = new System.Drawing.Size(88, 39);
+            this.buttonCancel.Size = new System.Drawing.Size(128, 42);
             this.buttonCancel.TabIndex = 11;
-            this.buttonCancel.Text = "Отмена";
+            this.buttonCancel.Text = "Отменить";
             this.buttonCancel.UseVisualStyleBackColor = true;
             this.buttonCancel.Click += new System.EventHandler(this.buttonCancel_Click);
             // 
             // labelRoute
             // 
             this.labelRoute.AutoSize = true;
-            this.labelRoute.Location = new System.Drawing.Point(12, 101);
+            this.labelRoute.Location = new System.Drawing.Point(16, 168);
+            this.labelRoute.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelRoute.Name = "labelRoute";
-            this.labelRoute.Size = new System.Drawing.Size(66, 16);
+            this.labelRoute.Size = new System.Drawing.Size(92, 29);
             this.labelRoute.TabIndex = 12;
             this.labelRoute.Text = "Маршрут";
             // 
@@ -147,16 +161,40 @@
             // 
             this.comboBoxRoute.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboBoxRoute.FormattingEnabled = true;
-            this.comboBoxRoute.Location = new System.Drawing.Point(143, 93);
+            this.comboBoxRoute.Location = new System.Drawing.Point(164, 165);
+            this.comboBoxRoute.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.comboBoxRoute.Name = "comboBoxRoute";
-            this.comboBoxRoute.Size = new System.Drawing.Size(200, 24);
+            this.comboBoxRoute.Size = new System.Drawing.Size(280, 37);
             this.comboBoxRoute.TabIndex = 13;
+            // 
+            // labelTitle
+            // 
+            this.labelTitle.AutoSize = true;
+            this.labelTitle.Font = new System.Drawing.Font("Franklin Gothic Heavy", 18F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.labelTitle.Location = new System.Drawing.Point(13, 9);
+            this.labelTitle.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.labelTitle.Name = "labelTitle";
+            this.labelTitle.Size = new System.Drawing.Size(241, 38);
+            this.labelTitle.TabIndex = 14;
+            this.labelTitle.Text = "Рабочая смена";
+            // 
+            // labelPolosa
+            // 
+            this.labelPolosa.AutoSize = true;
+            this.labelPolosa.Font = new System.Drawing.Font("Franklin Gothic Heavy", 18F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.labelPolosa.Location = new System.Drawing.Point(13, 34);
+            this.labelPolosa.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.labelPolosa.Name = "labelPolosa";
+            this.labelPolosa.Size = new System.Drawing.Size(505, 38);
+            this.labelPolosa.TabIndex = 15;
+            this.labelPolosa.Text = "-------------------------------------------------------------";
             // 
             // WorkShiftEditForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(566, 450);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
+            this.BackColor = System.Drawing.Color.FloralWhite;
+            this.ClientSize = new System.Drawing.Size(456, 363);
+            this.Controls.Add(this.labelTitle);
             this.Controls.Add(this.comboBoxRoute);
             this.Controls.Add(this.labelRoute);
             this.Controls.Add(this.buttonCancel);
@@ -169,8 +207,15 @@
             this.Controls.Add(this.labelStart);
             this.Controls.Add(this.labelVehicle);
             this.Controls.Add(this.labelDriver);
+            this.Controls.Add(this.labelPolosa);
+            this.Font = new System.Drawing.Font("Franklin Gothic Medium Cond", 13.8F);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.MaximizeBox = false;
             this.Name = "WorkShiftEditForm";
-            this.Text = "WorkShiftEditForm";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.Text = "МУП \"Автокомбинат\"";
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -190,5 +235,7 @@
         private System.Windows.Forms.Button buttonCancel;
         private System.Windows.Forms.Label labelRoute;
         private System.Windows.Forms.ComboBox comboBoxRoute;
+        private System.Windows.Forms.Label labelTitle;
+        private System.Windows.Forms.Label labelPolosa;
     }
 }

@@ -28,7 +28,7 @@ namespace Avtokombinat.WorkShiftsForms
 
             if (currentShift != null)
             {
-                Text = "Редактирование рабочей смены";
+                labelTitle.Text = "Редактирование рабочей смены";
 
                 dateTimePickerStart.Value = currentShift.StartTime;
                 dateTimePickerEnd.Value = currentShift.EndTime;
@@ -48,7 +48,7 @@ namespace Avtokombinat.WorkShiftsForms
             }
             else
             {
-                Text = "Добавление рабочей смены";
+                labelTitle.Text = "Добавление рабочей смены";
             }
         }
 
