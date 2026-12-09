@@ -13,6 +13,7 @@ namespace Avtokombinat.RoutesForms
         {
             InitializeComponent();
             LoadPointTypes();
+            labelTitle.Text = "Добавление остановки";
         }
         // Загрузка типов точек из базы данных
         private void LoadPointTypes()
@@ -29,6 +30,8 @@ namespace Avtokombinat.RoutesForms
             textBoxCity.Text = point.CityName;
             textBoxPointName.Text = point.PointName;
             comboBoxPointType.SelectedValue = point.PointTypeId;
+
+            labelTitle.Text = "Редактирование остановки";
         }
 
         private void buttonSave_Click(object sender, EventArgs e)

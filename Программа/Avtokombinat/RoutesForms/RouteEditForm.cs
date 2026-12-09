@@ -18,56 +18,21 @@ namespace Avtokombinat.RoutesForms
             InitializePointsGrid();
 
             dataGridViewPoints.DataSource = points;
+            labelTitle.Text = "Добавление маршрута";
         }
-
         // Настройка таблицы остановок
         private void InitializePointsGrid()
         {
             dataGridViewPoints.AutoGenerateColumns = false;
-            dataGridViewPoints.AllowUserToAddRows = false;
-            dataGridViewPoints.AllowUserToDeleteRows = false;
             dataGridViewPoints.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridViewPoints.MultiSelect = false;
             dataGridViewPoints.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridViewPoints.Columns.Clear();
 
-            dataGridViewPoints.Columns.Add(
-                new DataGridViewTextBoxColumn
-                {
-                    Name = "SequenceNumber",
-                    HeaderText = "№",
-                    DataPropertyName = "SequenceNumber",
-                    ReadOnly = true
-                });
-
-            dataGridViewPoints.Columns.Add(
-                new DataGridViewTextBoxColumn
-                {
-                    Name = "CityName",
-                    HeaderText = "Город",
-                    DataPropertyName = "CityName",
-                    ReadOnly = true
-                });
-
-            dataGridViewPoints.Columns.Add(
-                new DataGridViewTextBoxColumn
-                {
-                    Name = "PointName",
-                    HeaderText = "Название остановки",
-                    DataPropertyName = "PointName",
-                    ReadOnly = true
-                });
-
-            dataGridViewPoints.Columns.Add(
-                new DataGridViewTextBoxColumn
-                {
-                    Name = "PointTypeName",
-                    HeaderText = "Тип точки",
-                    DataPropertyName = "PointTypeName",
-                    ReadOnly = true
-                });
+            dataGridViewPoints.Columns.Add(new DataGridViewTextBoxColumn { Name = "SequenceNumber", HeaderText = "№", DataPropertyName = "SequenceNumber", ReadOnly = true });
+            dataGridViewPoints.Columns.Add(new DataGridViewTextBoxColumn { Name = "CityName", HeaderText = "Город", DataPropertyName = "CityName", ReadOnly = true });
+            dataGridViewPoints.Columns.Add(new DataGridViewTextBoxColumn { Name = "PointName", HeaderText = "Название остановки", DataPropertyName = "PointName", ReadOnly = true});
+            dataGridViewPoints.Columns.Add(new DataGridViewTextBoxColumn { Name = "PointTypeName", HeaderText = "Тип точки", DataPropertyName = "PointTypeName", ReadOnly = true });
         }
-
         // Загрузка существующего маршрута для редактирования
         public void SetRoute(string routeName, List<RoutePoint> routePoints)
         {
@@ -78,8 +43,8 @@ namespace Avtokombinat.RoutesForms
                 points.Add(CopyPoint(point));
             }
             RenumberPoints();
+            labelTitle.Text = "Редактирование маршрута";
         }
-
         // Создание копии остановки
         private RoutePoint CopyPoint(RoutePoint point)
         {
@@ -171,25 +136,21 @@ namespace Avtokombinat.RoutesForms
                 MessageBox.Show("Введите название маршрута.");
                 return false;
             }
-
             if (points.Count < 2)
             {
                 MessageBox.Show("Маршрут должен содержать минимум две остановки.");
                 return false;
             }
-
             if (points[0].PointTypeName != "Начальная")
             {
                 MessageBox.Show("Первая остановка должна иметь тип «Начальная».");
                 return false;
             }
-
             if (points[points.Count - 1].PointTypeName != "Конечная")
             {
                 MessageBox.Show("Последняя остановка должна иметь тип «Конечная».");
                 return false;
             }
-
             for (int i = 1; i < points.Count - 1; i++)
             {
                 if (points[i].PointTypeName != "Промежуточная")

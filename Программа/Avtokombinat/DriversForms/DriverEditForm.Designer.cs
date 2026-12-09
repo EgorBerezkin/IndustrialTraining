@@ -85,7 +85,7 @@
             this.buttonCancel.Name = "buttonCancel";
             this.buttonCancel.Size = new System.Drawing.Size(128, 42);
             this.buttonCancel.TabIndex = 5;
-            this.buttonCancel.Text = "Отмена";
+            this.buttonCancel.Text = "Отменить";
             this.buttonCancel.UseVisualStyleBackColor = true;
             this.buttonCancel.Click += new System.EventHandler(this.buttonCancel_Click);
             // 
@@ -123,6 +123,7 @@
             // DriverEditForm
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
+            this.BackColor = System.Drawing.Color.FloralWhite;
             this.ClientSize = new System.Drawing.Size(456, 219);
             this.Controls.Add(this.labelTitle);
             this.Controls.Add(this.maskedTextBoxPhone);
