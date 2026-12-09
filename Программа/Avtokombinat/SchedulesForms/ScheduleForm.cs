@@ -58,14 +58,8 @@ namespace Avtokombinat
         private void ConfigureGrid(DataGridView grid)
         {
             grid.AutoGenerateColumns = true;
-            grid.ReadOnly = true;
-            grid.AllowUserToAddRows = false;
-            grid.AllowUserToDeleteRows = false;
             grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            grid.RowHeadersVisible = false;
-            grid.DefaultCellStyle.SelectionBackColor = Color.Yellow;
-            grid.DefaultCellStyle.SelectionForeColor = Color.Black;
         }
         // Загрузка всей недели
         private void LoadWeek()
