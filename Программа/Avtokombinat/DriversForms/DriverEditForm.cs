@@ -15,7 +15,7 @@ namespace Avtokombinat.DriversForms
             if (driver == null)
             {
                 Driver = new Driver();
-                Text = "Добавление водителя";
+                labelTitle.Text = "Добавление водителя";
             }
             else
             {
@@ -28,7 +28,7 @@ namespace Avtokombinat.DriversForms
                 textBoxFullName.Text = Driver.FIO;
                 maskedTextBoxPhone.Text = Driver.Phone;
 
-                Text = "Редактирование водителя";
+                labelTitle.Text = "Редактирование водителя";
             }
         }
 

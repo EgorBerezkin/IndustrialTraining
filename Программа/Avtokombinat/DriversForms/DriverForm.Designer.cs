@@ -28,19 +28,23 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(DriverForm));
             this.buttonDelete = new System.Windows.Forms.Button();
             this.buttonEdit = new System.Windows.Forms.Button();
             this.buttonAdd = new System.Windows.Forms.Button();
             this.dataGridViewDrivers = new System.Windows.Forms.DataGridView();
             this.labelTitle = new System.Windows.Forms.Label();
+            this.label1 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewDrivers)).BeginInit();
             this.SuspendLayout();
             // 
             // buttonDelete
             // 
-            this.buttonDelete.Location = new System.Drawing.Point(224, 112);
+            this.buttonDelete.Font = new System.Drawing.Font("Franklin Gothic Medium Cond", 13.8F);
+            this.buttonDelete.Location = new System.Drawing.Point(421, 102);
+            this.buttonDelete.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.buttonDelete.Name = "buttonDelete";
-            this.buttonDelete.Size = new System.Drawing.Size(94, 36);
+            this.buttonDelete.Size = new System.Drawing.Size(189, 52);
             this.buttonDelete.TabIndex = 9;
             this.buttonDelete.Text = "Удалить";
             this.buttonDelete.UseVisualStyleBackColor = true;
@@ -48,9 +52,11 @@
             // 
             // buttonEdit
             // 
-            this.buttonEdit.Location = new System.Drawing.Point(125, 112);
+            this.buttonEdit.Font = new System.Drawing.Font("Franklin Gothic Medium Cond", 13.8F);
+            this.buttonEdit.Location = new System.Drawing.Point(226, 102);
+            this.buttonEdit.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.buttonEdit.Name = "buttonEdit";
-            this.buttonEdit.Size = new System.Drawing.Size(94, 36);
+            this.buttonEdit.Size = new System.Drawing.Size(189, 52);
             this.buttonEdit.TabIndex = 8;
             this.buttonEdit.Text = "Изменить";
             this.buttonEdit.UseVisualStyleBackColor = true;
@@ -58,9 +64,11 @@
             // 
             // buttonAdd
             // 
-            this.buttonAdd.Location = new System.Drawing.Point(26, 112);
+            this.buttonAdd.Font = new System.Drawing.Font("Franklin Gothic Medium Cond", 13.8F);
+            this.buttonAdd.Location = new System.Drawing.Point(31, 102);
+            this.buttonAdd.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.buttonAdd.Name = "buttonAdd";
-            this.buttonAdd.Size = new System.Drawing.Size(94, 36);
+            this.buttonAdd.Size = new System.Drawing.Size(189, 52);
             this.buttonAdd.TabIndex = 7;
             this.buttonAdd.Text = "Добавить";
             this.buttonAdd.UseVisualStyleBackColor = true;
@@ -73,39 +81,57 @@
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dataGridViewDrivers.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dataGridViewDrivers.BackgroundColor = System.Drawing.Color.LightSlateGray;
             this.dataGridViewDrivers.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridViewDrivers.Location = new System.Drawing.Point(26, 175);
+            this.dataGridViewDrivers.Location = new System.Drawing.Point(31, 174);
+            this.dataGridViewDrivers.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.dataGridViewDrivers.MultiSelect = false;
             this.dataGridViewDrivers.Name = "dataGridViewDrivers";
             this.dataGridViewDrivers.ReadOnly = true;
             this.dataGridViewDrivers.RowHeadersWidth = 51;
             this.dataGridViewDrivers.RowTemplate.Height = 24;
             this.dataGridViewDrivers.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dataGridViewDrivers.Size = new System.Drawing.Size(652, 207);
+            this.dataGridViewDrivers.Size = new System.Drawing.Size(1183, 599);
             this.dataGridViewDrivers.TabIndex = 6;
             // 
             // labelTitle
             // 
             this.labelTitle.AutoSize = true;
-            this.labelTitle.Location = new System.Drawing.Point(23, 38);
+            this.labelTitle.Font = new System.Drawing.Font("Franklin Gothic Heavy", 25.8F, System.Drawing.FontStyle.Italic);
+            this.labelTitle.Location = new System.Drawing.Point(22, 19);
             this.labelTitle.Name = "labelTitle";
-            this.labelTitle.Size = new System.Drawing.Size(71, 16);
+            this.labelTitle.Size = new System.Drawing.Size(214, 50);
             this.labelTitle.TabIndex = 5;
             this.labelTitle.Text = "Водители";
             // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Franklin Gothic Heavy", 25.8F, System.Drawing.FontStyle.Italic);
+            this.label1.Location = new System.Drawing.Point(12, 48);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(1582, 50);
+            this.label1.TabIndex = 10;
+            this.label1.Text = "---------------------------------------------------------------------------------" +
+    "-------------------------------------------------";
+            // 
             // DriverForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 23F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.PaleGreen;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.BackColor = System.Drawing.Color.FloralWhite;
+            this.ClientSize = new System.Drawing.Size(1226, 786);
             this.Controls.Add(this.buttonDelete);
             this.Controls.Add(this.buttonEdit);
             this.Controls.Add(this.buttonAdd);
             this.Controls.Add(this.dataGridViewDrivers);
             this.Controls.Add(this.labelTitle);
+            this.Controls.Add(this.label1);
+            this.Font = new System.Drawing.Font("Franklin Gothic Medium Cond", 10.8F);
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.Name = "DriverForm";
-            this.Text = "DriverForm";
+            this.Text = "Вкладка \"Водители\"";
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewDrivers)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -119,5 +145,6 @@
         private System.Windows.Forms.Button buttonAdd;
         private System.Windows.Forms.DataGridView dataGridViewDrivers;
         private System.Windows.Forms.Label labelTitle;
+        private System.Windows.Forms.Label label1;
     }
 }

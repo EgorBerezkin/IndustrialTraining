@@ -28,44 +28,51 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(DriverEditForm));
             this.labelFullName = new System.Windows.Forms.Label();
             this.labelPhone = new System.Windows.Forms.Label();
             this.textBoxFullName = new System.Windows.Forms.TextBox();
             this.buttonSave = new System.Windows.Forms.Button();
             this.buttonCancel = new System.Windows.Forms.Button();
             this.maskedTextBoxPhone = new System.Windows.Forms.MaskedTextBox();
+            this.labelTitle = new System.Windows.Forms.Label();
+            this.labelPolosa = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // labelFullName
             // 
             this.labelFullName.AutoSize = true;
-            this.labelFullName.Location = new System.Drawing.Point(12, 24);
+            this.labelFullName.Location = new System.Drawing.Point(15, 72);
+            this.labelFullName.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelFullName.Name = "labelFullName";
-            this.labelFullName.Size = new System.Drawing.Size(38, 16);
+            this.labelFullName.Size = new System.Drawing.Size(141, 29);
             this.labelFullName.TabIndex = 0;
-            this.labelFullName.Text = "ФИО";
+            this.labelFullName.Text = "ФИО водителя:";
             // 
             // labelPhone
             // 
             this.labelPhone.AutoSize = true;
-            this.labelPhone.Location = new System.Drawing.Point(12, 70);
+            this.labelPhone.Location = new System.Drawing.Point(15, 118);
+            this.labelPhone.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelPhone.Name = "labelPhone";
-            this.labelPhone.Size = new System.Drawing.Size(67, 16);
+            this.labelPhone.Size = new System.Drawing.Size(162, 29);
             this.labelPhone.TabIndex = 1;
-            this.labelPhone.Text = "Телефон";
+            this.labelPhone.Text = "Номер телефона:";
             // 
             // textBoxFullName
             // 
-            this.textBoxFullName.Location = new System.Drawing.Point(112, 24);
+            this.textBoxFullName.Location = new System.Drawing.Point(164, 69);
+            this.textBoxFullName.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.textBoxFullName.Name = "textBoxFullName";
-            this.textBoxFullName.Size = new System.Drawing.Size(180, 22);
+            this.textBoxFullName.Size = new System.Drawing.Size(280, 34);
             this.textBoxFullName.TabIndex = 2;
             // 
             // buttonSave
             // 
-            this.buttonSave.Location = new System.Drawing.Point(63, 126);
+            this.buttonSave.Location = new System.Drawing.Point(180, 162);
+            this.buttonSave.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.buttonSave.Name = "buttonSave";
-            this.buttonSave.Size = new System.Drawing.Size(102, 42);
+            this.buttonSave.Size = new System.Drawing.Size(128, 42);
             this.buttonSave.TabIndex = 4;
             this.buttonSave.Text = "Сохранить";
             this.buttonSave.UseVisualStyleBackColor = true;
@@ -73,9 +80,10 @@
             // 
             // buttonCancel
             // 
-            this.buttonCancel.Location = new System.Drawing.Point(181, 126);
+            this.buttonCancel.Location = new System.Drawing.Point(316, 162);
+            this.buttonCancel.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.buttonCancel.Name = "buttonCancel";
-            this.buttonCancel.Size = new System.Drawing.Size(102, 42);
+            this.buttonCancel.Size = new System.Drawing.Size(128, 42);
             this.buttonCancel.TabIndex = 5;
             this.buttonCancel.Text = "Отмена";
             this.buttonCancel.UseVisualStyleBackColor = true;
@@ -83,25 +91,55 @@
             // 
             // maskedTextBoxPhone
             // 
-            this.maskedTextBoxPhone.Location = new System.Drawing.Point(112, 64);
+            this.maskedTextBoxPhone.Location = new System.Drawing.Point(164, 118);
+            this.maskedTextBoxPhone.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.maskedTextBoxPhone.Mask = "+7 (000) 000-00-00";
             this.maskedTextBoxPhone.Name = "maskedTextBoxPhone";
-            this.maskedTextBoxPhone.Size = new System.Drawing.Size(180, 22);
+            this.maskedTextBoxPhone.Size = new System.Drawing.Size(280, 34);
             this.maskedTextBoxPhone.TabIndex = 6;
+            // 
+            // labelTitle
+            // 
+            this.labelTitle.AutoSize = true;
+            this.labelTitle.Font = new System.Drawing.Font("Franklin Gothic Heavy", 18F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.labelTitle.Location = new System.Drawing.Point(13, 9);
+            this.labelTitle.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.labelTitle.Name = "labelTitle";
+            this.labelTitle.Size = new System.Drawing.Size(150, 38);
+            this.labelTitle.TabIndex = 7;
+            this.labelTitle.Text = "Водители";
+            // 
+            // labelPolosa
+            // 
+            this.labelPolosa.AutoSize = true;
+            this.labelPolosa.Font = new System.Drawing.Font("Franklin Gothic Heavy", 18F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.labelPolosa.Location = new System.Drawing.Point(13, 34);
+            this.labelPolosa.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.labelPolosa.Name = "labelPolosa";
+            this.labelPolosa.Size = new System.Drawing.Size(505, 38);
+            this.labelPolosa.TabIndex = 8;
+            this.labelPolosa.Text = "-------------------------------------------------------------";
             // 
             // DriverEditForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(330, 196);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
+            this.ClientSize = new System.Drawing.Size(456, 219);
+            this.Controls.Add(this.labelTitle);
             this.Controls.Add(this.maskedTextBoxPhone);
             this.Controls.Add(this.buttonCancel);
             this.Controls.Add(this.buttonSave);
             this.Controls.Add(this.textBoxFullName);
             this.Controls.Add(this.labelPhone);
             this.Controls.Add(this.labelFullName);
+            this.Controls.Add(this.labelPolosa);
+            this.Font = new System.Drawing.Font("Franklin Gothic Medium Cond", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.MaximizeBox = false;
             this.Name = "DriverEditForm";
-            this.Text = "DriverEditForm";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.Text = "МУП \"Автокомбинат\"";
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -115,5 +153,7 @@
         private System.Windows.Forms.Button buttonSave;
         private System.Windows.Forms.Button buttonCancel;
         private System.Windows.Forms.MaskedTextBox maskedTextBoxPhone;
+        private System.Windows.Forms.Label labelTitle;
+        private System.Windows.Forms.Label labelPolosa;
     }
 }

@@ -37,8 +37,8 @@
             this.buttonDrivers = new System.Windows.Forms.Button();
             this.buttonVehicles = new System.Windows.Forms.Button();
             this.panelContent = new System.Windows.Forms.Panel();
-            this.labelDescription1 = new System.Windows.Forms.Label();
             this.labelDescription = new System.Windows.Forms.Label();
+            this.labelDescription1 = new System.Windows.Forms.Label();
             this.labelWelcome = new System.Windows.Forms.Label();
             this.labelDescription2 = new System.Windows.Forms.Label();
             this.labelDescription3 = new System.Windows.Forms.Label();
@@ -152,15 +152,6 @@
             this.panelContent.Size = new System.Drawing.Size(1244, 833);
             this.panelContent.TabIndex = 1;
             // 
-            // labelDescription1
-            // 
-            this.labelDescription1.Location = new System.Drawing.Point(334, 303);
-            this.labelDescription1.Name = "labelDescription1";
-            this.labelDescription1.Size = new System.Drawing.Size(689, 74);
-            this.labelDescription1.TabIndex = 2;
-            this.labelDescription1.Text = resources.GetString("labelDescription1.Text");
-            this.labelDescription1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
             // labelDescription
             // 
             this.labelDescription.Location = new System.Drawing.Point(334, 261);
@@ -170,6 +161,15 @@
             this.labelDescription.Text = "Перевозка пассажиров автобусами малой, средней и большой вместимости (транспортом" +
     " общего пользования) по городским,  пригородным  маршрутам. ";
             this.labelDescription.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // labelDescription1
+            // 
+            this.labelDescription1.Location = new System.Drawing.Point(334, 303);
+            this.labelDescription1.Name = "labelDescription1";
+            this.labelDescription1.Size = new System.Drawing.Size(689, 74);
+            this.labelDescription1.TabIndex = 2;
+            this.labelDescription1.Text = resources.GetString("labelDescription1.Text");
+            this.labelDescription1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // labelWelcome
             // 

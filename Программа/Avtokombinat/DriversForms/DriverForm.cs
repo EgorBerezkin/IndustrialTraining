@@ -20,7 +20,17 @@ namespace Avtokombinat.DriversForms
         {
             try
             {
+                dataGridViewDrivers.DataSource = null;
                 dataGridViewDrivers.DataSource = driverService.GetAllDrivers();
+
+                if (dataGridViewDrivers.Columns["ID"] != null)
+                    dataGridViewDrivers.Columns["ID"].HeaderText = "Номер водителя";
+
+                if (dataGridViewDrivers.Columns["FIO"] != null)
+                    dataGridViewDrivers.Columns["FIO"].HeaderText = "ФИО";
+
+                if (dataGridViewDrivers.Columns["Phone"] != null)
+                    dataGridViewDrivers.Columns["Phone"].HeaderText = "Телефон";
             }
             catch (Exception ex)
             {
