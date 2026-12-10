@@ -53,3 +53,6 @@ C:\Users\Acer\source\repos\IndustrialTraining\Программа\LibraryAvtokomb
 C:\Users\Acer\source\repos\IndustrialTraining\Программа\LibraryAvtokombinat\bin\Debug\ExcelNumberFormat.xml
 C:\Users\Acer\source\repos\IndustrialTraining\Программа\LibraryAvtokombinat\bin\Debug\RBush.xml
 C:\Users\Acer\source\repos\IndustrialTraining\Программа\LibraryAvtokombinat\bin\Debug\SixLabors.Fonts.xml
+C:\Users\Acer\source\repos\IndustrialTraining\Программа\LibraryAvtokombinat\bin\Debug\Castle.Core.dll
+C:\Users\Acer\source\repos\IndustrialTraining\Программа\LibraryAvtokombinat\bin\Debug\Moq.dll
+C:\Users\Acer\source\repos\IndustrialTraining\Программа\LibraryAvtokombinat\bin\Debug\Castle.Core.xml
