@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using LibraryAvtokombinat.Interfaces;
 using LibraryAvtokombinat.Models;
-using Npgsql;
 
 namespace LibraryAvtokombinat.Services
 {
@@ -14,13 +13,11 @@ namespace LibraryAvtokombinat.Services
         {
             this.workShiftService = workShiftService;
         }
-
         // Получение графика работы за выбранную дату
         public List<WorkShift> GetScheduleByDate(DateTime date)
         {
             return workShiftService.GetShiftsByDate(date);
         }
-
         // Проверка пересечения рабочих смен
         public bool CheckShiftOverlap(WorkShift shift, int? excludedShiftId = null)
         {
@@ -30,7 +27,6 @@ namespace LibraryAvtokombinat.Services
             }
             return workShiftService.CheckShiftOverlap(shift, excludedShiftId);
         }
-
         // Формирование графика работы за выбранную дату
         public List<WorkShift> BuildSchedule(DateTime date)
         {

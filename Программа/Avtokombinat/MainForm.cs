@@ -1,15 +1,7 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using Avtokombinat.DriversForms;
 using Avtokombinat.RoutesForms;
-using LibraryAvtokombinat;
 
 namespace Avtokombinat
 {
@@ -45,7 +37,6 @@ namespace Avtokombinat
 
             panelContent.Controls.Clear();
             panelContent.Controls.Add(form);
-
             form.Show();
         }
         private void ShowHome()
@@ -57,7 +48,6 @@ namespace Avtokombinat
                 activeForm = null;
             }
             panelContent.Controls.Clear();
-
             panelContent.Controls.Add(labelWelcome);
             panelContent.Controls.Add(labelDescription);
             panelContent.Controls.Add(labelDescription1);

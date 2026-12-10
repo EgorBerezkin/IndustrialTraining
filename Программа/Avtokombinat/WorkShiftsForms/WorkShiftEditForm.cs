@@ -11,7 +11,7 @@ namespace Avtokombinat.WorkShiftsForms
         private DriverService driverService = new DriverService();
         private VehicleService vehicleService = new VehicleService();
         private WorkShiftService workShiftService = new WorkShiftService();
-        private ScheduleService scheduleService = new ScheduleService();
+        private ScheduleService scheduleService;
         private RouteService routeService = new RouteService();
 
         private WorkShift currentShift;

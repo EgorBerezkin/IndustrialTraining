@@ -120,6 +120,11 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DatabaseConnection.cs" />
+    <Compile Include="Interfaces\IDriverService.cs" />
+    <Compile Include="Interfaces\IPointTypeService.cs" />
+    <Compile Include="Interfaces\IRoutePointService.cs" />
+    <Compile Include="Interfaces\IRouteService.cs" />
+    <Compile Include="Interfaces\IVehicleService.cs" />
     <Compile Include="Interfaces\IWorkShiftService.cs" />
     <Compile Include="Models\Driver.cs" />
     <Compile Include="Models\PointType.cs" />

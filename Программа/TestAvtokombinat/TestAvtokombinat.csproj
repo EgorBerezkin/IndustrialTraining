@@ -64,6 +64,11 @@
   <ItemGroup>
     <Compile Include="UnitScheduleTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="UnitDriverTests.cs" />
+    <Compile Include="UnitRouteTests.cs" />
+    <Compile Include="UnitRoutePointTests.cs" />
+    <Compile Include="UnitPointTypeTests.cs" />
+    <Compile Include="UnitVehicleTests.cs" />
     <Compile Include="UnitWorkShiftsTests.cs" />
   </ItemGroup>
   <ItemGroup>

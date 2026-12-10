@@ -1,13 +1,13 @@
 ﻿using System.Collections.Generic;
+using LibraryAvtokombinat.Interfaces;
 using LibraryAvtokombinat.Models;
 using Npgsql;
 
 namespace LibraryAvtokombinat.Services
 {
-    public class VehicleService
+    public class VehicleService : IVehicleService
     {
         private DatabaseConnection databaseConnection = new DatabaseConnection();
-
         // Получение списка транспортных средств
         public List<Vehicle> GetAllVehicles()
         {
@@ -36,7 +36,6 @@ namespace LibraryAvtokombinat.Services
             }
             return vehicles;
         }
-
         // Добавление транспортного средства
         public void AddVehicle(Vehicle vehicle)
         {
@@ -55,7 +54,6 @@ namespace LibraryAvtokombinat.Services
                 }
             }
         }
-
         // Изменение транспортного средства
         public void UpdateVehicle(Vehicle vehicle)
         {
@@ -76,7 +74,6 @@ namespace LibraryAvtokombinat.Services
                 }
             }
         }
-
         // Удаление транспортного средства
         public void DeleteVehicle(int id)
         {

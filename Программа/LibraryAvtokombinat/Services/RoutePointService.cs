@@ -1,14 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
+using LibraryAvtokombinat.Interfaces;
 using LibraryAvtokombinat.Models;
 using Npgsql;
 
 namespace LibraryAvtokombinat.Services
 {
-    public class RoutePointService
+    public class RoutePointService : IRoutePointService
     {
         private DatabaseConnection databaseConnection = new DatabaseConnection();
-
         // Получение всех точек определённого маршрута
         public List<RoutePoint> GetPointsByRouteId(int routeId)
         {

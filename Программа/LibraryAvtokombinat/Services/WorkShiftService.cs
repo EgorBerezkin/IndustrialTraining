@@ -9,12 +9,10 @@ namespace LibraryAvtokombinat.Services
     public class WorkShiftService : IWorkShiftService
     {
         private DatabaseConnection databaseConnection = new DatabaseConnection();
-
         // Получение всех смен
         public List<WorkShift> GetAllShifts()
         {
             List<WorkShift> shifts = new List<WorkShift>();
-
             using (NpgsqlConnection connection = databaseConnection.GetConnection())
             {
                 connection.Open();
@@ -47,11 +45,9 @@ namespace LibraryAvtokombinat.Services
         public List<WorkShift> GetShiftsByDate(DateTime date)
         {
             List<WorkShift> shifts = new List<WorkShift>();
-
             using (NpgsqlConnection connection = databaseConnection.GetConnection())
             {
                 connection.Open();
-
                 string query = @"SELECT id, start_time, end_time, driver_id, vehicle_id, route_id
                                     FROM work_shifts
                                     WHERE start_time::date = @date
@@ -87,7 +83,6 @@ namespace LibraryAvtokombinat.Services
             {
                 throw new ArgumentException("Время окончания смены должно быть позже времени начала.");
             }
-
             using (NpgsqlConnection connection = databaseConnection.GetConnection())
             {
                 connection.Open();
@@ -101,7 +96,6 @@ namespace LibraryAvtokombinat.Services
                     command.Parameters.AddWithValue("@driver_id", shift.DriverId);
                     command.Parameters.AddWithValue("@vehicle_id", shift.VehicleId);
                     command.Parameters.AddWithValue("@route_id", shift.RouteId.HasValue ? (object)shift.RouteId.Value : DBNull.Value);
-
                     command.ExecuteNonQuery();
                 }
             }
@@ -129,7 +123,6 @@ namespace LibraryAvtokombinat.Services
                     command.Parameters.AddWithValue("@driver_id", shift.DriverId);
                     command.Parameters.AddWithValue("@vehicle_id", shift.VehicleId);
                     command.Parameters.AddWithValue("@route_id", shift.RouteId.HasValue ? (object)shift.RouteId.Value : DBNull.Value);
-
                     command.ExecuteNonQuery();
                 }
             }
@@ -142,7 +135,6 @@ namespace LibraryAvtokombinat.Services
             {
                 connection.Open();
                 string query ="DELETE FROM work_shifts WHERE id = @id";
-
                 using (NpgsqlCommand command = new NpgsqlCommand(query, connection))
                 {
                     command.Parameters.AddWithValue("@id", id);
@@ -157,7 +149,6 @@ namespace LibraryAvtokombinat.Services
             {
                 throw new ArgumentException("Время окончания смены должно быть позже времени начала.");
             }
-
             using (NpgsqlConnection connection = databaseConnection.GetConnection())
             {
                 connection.Open();

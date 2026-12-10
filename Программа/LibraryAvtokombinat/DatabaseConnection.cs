@@ -5,7 +5,6 @@ namespace LibraryAvtokombinat
     public class DatabaseConnection
     {
         private readonly string connectionString = "Host=localhost;Port=5432;Database=AvtokombinatDB;Username=postgres";
-
         public NpgsqlConnection GetConnection()
         {
             return new NpgsqlConnection(connectionString);

@@ -1,14 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
+using LibraryAvtokombinat.Interfaces;
 using LibraryAvtokombinat.Models;
 using Npgsql;
 
 namespace LibraryAvtokombinat.Services
 {
-    public class RouteService
+    public class RouteService : IRouteService
     {
         private DatabaseConnection databaseConnection = new DatabaseConnection();
-
         // Получение всех маршрутов
         public List<Route> GetAllRoutes()
         {
@@ -167,7 +167,6 @@ namespace LibraryAvtokombinat.Services
                                 command.ExecuteNonQuery();
                             }
                             currentRouteId = routeId.Value;
-
                             // Удаление старых точек маршрута
                             string deleteQuery = @"DELETE FROM route_points
                                                     WHERE route_id = @route_id";

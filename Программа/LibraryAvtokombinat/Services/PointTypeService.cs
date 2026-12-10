@@ -1,10 +1,11 @@
 ﻿using System.Collections.Generic;
+using LibraryAvtokombinat.Interfaces;
 using LibraryAvtokombinat.Models;
 using Npgsql;
 
 namespace LibraryAvtokombinat.Services
 {
-    public class PointTypeService
+    public class PointTypeService : IPointTypeService
     {
         private DatabaseConnection databaseConnection = new DatabaseConnection();
 
