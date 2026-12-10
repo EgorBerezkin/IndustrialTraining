@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TestsAvtokombinat")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c987bcc7c4f4a5a40bb34215aab02d1cd8435725")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6940706f233a27ff2ecc4b286394331010459d3b")]
 [assembly: System.Reflection.AssemblyProductAttribute("TestsAvtokombinat")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TestsAvtokombinat")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
