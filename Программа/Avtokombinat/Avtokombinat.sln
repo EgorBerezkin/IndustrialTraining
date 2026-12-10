@@ -7,7 +7,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Avtokombinat", "Avtokombina
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LibraryAvtokombinat", "..\LibraryAvtokombinat\LibraryAvtokombinat.csproj", "{75DB0E81-5190-49CF-8363-D584EC637251}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestsAvtokombinat", "..\TestsAvtokombinat\TestsAvtokombinat.csproj", "{4CBFB576-82BE-436C-A71B-AACB22BB6332}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestAvtokombinat", "..\TestAvtokombinat\TestAvtokombinat.csproj", "{EC885B1D-2C15-4C88-87F6-E2B6D2A2561F}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -23,10 +23,10 @@ Global
 		{75DB0E81-5190-49CF-8363-D584EC637251}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{75DB0E81-5190-49CF-8363-D584EC637251}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{75DB0E81-5190-49CF-8363-D584EC637251}.Release|Any CPU.Build.0 = Release|Any CPU
-		{4CBFB576-82BE-436C-A71B-AACB22BB6332}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{4CBFB576-82BE-436C-A71B-AACB22BB6332}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{4CBFB576-82BE-436C-A71B-AACB22BB6332}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{4CBFB576-82BE-436C-A71B-AACB22BB6332}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EC885B1D-2C15-4C88-87F6-E2B6D2A2561F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EC885B1D-2C15-4C88-87F6-E2B6D2A2561F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EC885B1D-2C15-4C88-87F6-E2B6D2A2561F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EC885B1D-2C15-4C88-87F6-E2B6D2A2561F}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
