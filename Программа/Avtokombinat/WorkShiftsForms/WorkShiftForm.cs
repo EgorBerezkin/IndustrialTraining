@@ -17,9 +17,16 @@ namespace Avtokombinat
         private RouteService routeService = new RouteService();
         private List<WorkShift> shifts = new List<WorkShift>();
 
+        private class DriverFilterItem
+        {
+            public int? DriverId { get; set; }
+            public string FIO { get; set; }
+        }
+
         public WorkShiftForm()
         {
             InitializeComponent();
+            LoadDriversToComboBox();
             LoadShifts();
         }
 
@@ -29,33 +36,7 @@ namespace Avtokombinat
             try
             {
                 shifts = workShiftService.GetAllShifts();
-                var drivers = driverService.GetAllDrivers();
-                var vehicles = vehicleService.GetAllVehicles();
-                var routes = routeService.GetAllRoutes();
-
-                dataGridViewShifts.DataSource = shifts.Select(shift =>
-                {
-                    var driver = drivers.FirstOrDefault(d => d.Id == shift.DriverId);
-                    var vehicle = vehicles.FirstOrDefault(v => v.Id == shift.VehicleId);
-                    var route = routes.FirstOrDefault(r => r.Id == shift.RouteId);
-
-                    return new
-                    {
-                        Id = shift.Id,
-                        Driver = driver != null ? driver.FIO : "Не найден",
-                        Vehicle = vehicle != null ? vehicle.Brand + " (" + vehicle.RegistrationNumber + ")" : "Не найден",
-                        Route = route != null ? route.Name : "Не указан",
-                        StartTime = shift.StartTime.ToString("dd.MM.yyyy HH:mm"),
-                        EndTime = shift.EndTime.ToString("dd.MM.yyyy HH:mm")
-                    };
-                }).ToList();
-
-                dataGridViewShifts.Columns["Id"].HeaderText = "Номер смены";
-                dataGridViewShifts.Columns["Driver"].HeaderText = "Водитель";
-                dataGridViewShifts.Columns["Vehicle"].HeaderText = "Автотранспорт";
-                dataGridViewShifts.Columns["Route"].HeaderText = "Маршрут";
-                dataGridViewShifts.Columns["StartTime"].HeaderText = "Начало смены";
-                dataGridViewShifts.Columns["EndTime"].HeaderText = "Окончание смены";
+                FilterShifts();
             }
             catch (Exception ex)
             {
@@ -71,6 +52,80 @@ namespace Avtokombinat
 
             int id = Convert.ToInt32(dataGridViewShifts.CurrentRow.Cells["Id"].Value);
             return shifts.FirstOrDefault(s => s.Id == id);
+        }
+        // Загрузка водителей в фильтр
+        private void LoadDriversToComboBox()
+        {
+            try
+            {
+                List<DriverFilterItem> items = new List<DriverFilterItem>();
+                items.Add(new DriverFilterItem
+                {
+                    DriverId = null,
+                    FIO = "Все водители"
+                });
+                var drivers = driverService.GetAllDrivers();
+                foreach (Driver driver in drivers)
+                {
+                    items.Add(new DriverFilterItem
+                    {
+                        DriverId = driver.Id,
+                        FIO = driver.FIO
+                    });
+                }
+                comboBoxFilter.DataSource = items;
+                comboBoxFilter.DisplayMember = "FIO";
+                comboBoxFilter.ValueMember = "DriverId";
+                comboBoxFilter.SelectedIndex = 0;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Ошибка загрузки водителей: " + ex.Message);
+            }
+        }
+        // Фильтрация рабочих смен по водителю
+        private void FilterShifts()
+        {
+            if (comboBoxFilter.SelectedItem == null)
+                return;
+            
+            DriverFilterItem selectedDriver = comboBoxFilter.SelectedItem as DriverFilterItem;
+            
+            if (selectedDriver == null)
+                return;
+
+            var filteredShifts = shifts;
+            if (selectedDriver.DriverId.HasValue)
+            {
+                filteredShifts = shifts
+                    .Where(s => s.DriverId == selectedDriver.DriverId.Value)
+                    .ToList();
+            }
+            var drivers = driverService.GetAllDrivers();
+            var vehicles = vehicleService.GetAllVehicles();
+            var routes = routeService.GetAllRoutes();
+
+            dataGridViewShifts.DataSource = filteredShifts.Select(shift =>
+            {
+                var driver = drivers.FirstOrDefault(d => d.Id == shift.DriverId);
+                var vehicle = vehicles.FirstOrDefault(v => v.Id == shift.VehicleId);
+                var route = routes.FirstOrDefault(r => r.Id == shift.RouteId);
+                return new
+                {
+                    Id = shift.Id,
+                    Driver = driver != null ? driver.FIO : "Не найден",
+                    Vehicle = vehicle != null ? vehicle.Brand + " (" + vehicle.RegistrationNumber + ")"  : "Не найден",
+                    Route = route != null ? route.Name : "Не указан",
+                    StartTime = shift.StartTime.ToString("dd.MM.yyyy HH:mm"),
+                    EndTime = shift.EndTime.ToString("dd.MM.yyyy HH:mm")
+                };
+            }).ToList();
+            dataGridViewShifts.Columns["Id"].HeaderText = "Номер смены";
+            dataGridViewShifts.Columns["Driver"].HeaderText = "Водитель";
+            dataGridViewShifts.Columns["Vehicle"].HeaderText = "Автотранспорт";
+            dataGridViewShifts.Columns["Route"].HeaderText = "Маршрут";
+            dataGridViewShifts.Columns["StartTime"].HeaderText = "Начало смены";
+            dataGridViewShifts.Columns["EndTime"].HeaderText = "Окончание смены";
         }
 
         private void buttonAdd_Click(object sender, EventArgs e)
@@ -127,6 +182,11 @@ namespace Avtokombinat
                     MessageBox.Show("Ошибка удаления смены: " + ex.Message);
                 }
             }
+        }
+
+        private void comboBoxFilter_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            FilterShifts();
         }
     }
 }

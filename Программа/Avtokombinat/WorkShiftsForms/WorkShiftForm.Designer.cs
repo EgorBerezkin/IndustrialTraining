@@ -35,7 +35,11 @@
             this.buttonEdit = new System.Windows.Forms.Button();
             this.buttonDelete = new System.Windows.Forms.Button();
             this.labelPolosa = new System.Windows.Forms.Label();
+            this.panelFilter = new System.Windows.Forms.Panel();
+            this.labelFilter = new System.Windows.Forms.Label();
+            this.comboBoxFilter = new System.Windows.Forms.ComboBox();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewShifts)).BeginInit();
+            this.panelFilter.SuspendLayout();
             this.SuspendLayout();
             // 
             // labelTitle
@@ -115,12 +119,43 @@
             this.labelPolosa.Text = "---------------------------------------------------------------------------------" +
     "-------------------------------------------------";
             // 
+            // panelFilter
+            // 
+            this.panelFilter.BackColor = System.Drawing.Color.AntiqueWhite;
+            this.panelFilter.Controls.Add(this.comboBoxFilter);
+            this.panelFilter.Controls.Add(this.labelFilter);
+            this.panelFilter.Location = new System.Drawing.Point(632, 102);
+            this.panelFilter.Name = "panelFilter";
+            this.panelFilter.Size = new System.Drawing.Size(426, 52);
+            this.panelFilter.TabIndex = 15;
+            // 
+            // labelFilter
+            // 
+            this.labelFilter.AutoSize = true;
+            this.labelFilter.Font = new System.Drawing.Font("Franklin Gothic Medium Cond", 13.8F);
+            this.labelFilter.Location = new System.Drawing.Point(3, 12);
+            this.labelFilter.Name = "labelFilter";
+            this.labelFilter.Size = new System.Drawing.Size(150, 29);
+            this.labelFilter.TabIndex = 0;
+            this.labelFilter.Text = "Фильтр по ФИО:";
+            // 
+            // comboBoxFilter
+            // 
+            this.comboBoxFilter.Font = new System.Drawing.Font("Franklin Gothic Medium Cond", 13.8F);
+            this.comboBoxFilter.FormattingEnabled = true;
+            this.comboBoxFilter.Location = new System.Drawing.Point(133, 9);
+            this.comboBoxFilter.Name = "comboBoxFilter";
+            this.comboBoxFilter.Size = new System.Drawing.Size(285, 37);
+            this.comboBoxFilter.TabIndex = 1;
+            this.comboBoxFilter.SelectedIndexChanged += new System.EventHandler(this.comboBoxFilter_SelectedIndexChanged);
+            // 
             // WorkShiftForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 23F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FloralWhite;
             this.ClientSize = new System.Drawing.Size(1226, 786);
+            this.Controls.Add(this.panelFilter);
             this.Controls.Add(this.buttonDelete);
             this.Controls.Add(this.buttonEdit);
             this.Controls.Add(this.buttonAdd);
@@ -133,6 +168,8 @@
             this.Name = "WorkShiftForm";
             this.Text = "Вкладка \"Робочие смены\"";
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewShifts)).EndInit();
+            this.panelFilter.ResumeLayout(false);
+            this.panelFilter.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -146,5 +183,8 @@
         private System.Windows.Forms.Button buttonEdit;
         private System.Windows.Forms.Button buttonDelete;
         private System.Windows.Forms.Label labelPolosa;
+        private System.Windows.Forms.Panel panelFilter;
+        private System.Windows.Forms.Label labelFilter;
+        private System.Windows.Forms.ComboBox comboBoxFilter;
     }
 }
