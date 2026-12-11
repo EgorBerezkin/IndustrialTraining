@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Windows.Forms;
 using LibraryAvtokombinat.Models;
 using LibraryAvtokombinat.Services;
@@ -8,6 +10,7 @@ namespace Avtokombinat.DriversForms
     public partial class DriverForm : Form
     {
         private DriverService driverService = new DriverService();
+        private List<Driver> allDrivers = new List<Driver>();
 
         public DriverForm()
         {
@@ -20,23 +23,33 @@ namespace Avtokombinat.DriversForms
         {
             try
             {
-                dataGridViewDrivers.DataSource = null;
-                dataGridViewDrivers.DataSource = driverService.GetAllDrivers();
-
-                if (dataGridViewDrivers.Columns["ID"] != null)
-                    dataGridViewDrivers.Columns["ID"].HeaderText = "Номер водителя";
-
-                if (dataGridViewDrivers.Columns["FIO"] != null)
-                    dataGridViewDrivers.Columns["FIO"].HeaderText = "ФИО";
-
-                if (dataGridViewDrivers.Columns["Phone"] != null)
-                    dataGridViewDrivers.Columns["Phone"].HeaderText = "Телефон";
+                allDrivers = driverService.GetAllDrivers();
+                ApplyDriverFilter();
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Ошибка загрузки водителей: " + ex.Message);
             }
         }
+        // Фильтрация водителей
+        private void ApplyDriverFilter()
+        {
+            string search = textBoxSearch.Text.Trim().ToLower();
+            var filteredDrivers = allDrivers.Where(d => d.FIO.ToLower().Contains(search)).ToList();
+
+            dataGridViewDrivers.DataSource = null;
+            dataGridViewDrivers.DataSource = filteredDrivers;
+
+            if (dataGridViewDrivers.Columns["Id"] != null)
+                dataGridViewDrivers.Columns["Id"].HeaderText = "Номер водителя";
+            
+            if (dataGridViewDrivers.Columns["FIO"] != null)
+                dataGridViewDrivers.Columns["FIO"].HeaderText = "ФИО";
+
+            if (dataGridViewDrivers.Columns["Phone"] != null)
+                dataGridViewDrivers.Columns["Phone"].HeaderText = "Телефон";
+        }
+
         // Кнопка добавления водителя
         private void buttonAdd_Click(object sender, EventArgs e)
         {
@@ -116,6 +129,11 @@ namespace Avtokombinat.DriversForms
                     MessageBox.Show("Не удалось удалить водителя: " + ex.Message);
                 }
             }
+        }
+
+        private void textBoxSearch_TextChanged(object sender, EventArgs e)
+        {
+            ApplyDriverFilter();
         }
     }
 }
