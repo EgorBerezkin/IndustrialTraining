@@ -61,18 +61,18 @@
             // 
             // textBoxBrand
             // 
-            this.textBoxBrand.Location = new System.Drawing.Point(164, 69);
+            this.textBoxBrand.Location = new System.Drawing.Point(200, 69);
             this.textBoxBrand.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.textBoxBrand.Name = "textBoxBrand";
-            this.textBoxBrand.Size = new System.Drawing.Size(280, 34);
+            this.textBoxBrand.Size = new System.Drawing.Size(244, 34);
             this.textBoxBrand.TabIndex = 2;
             // 
             // textBoxRegistrationNumber
             // 
-            this.textBoxRegistrationNumber.Location = new System.Drawing.Point(164, 118);
+            this.textBoxRegistrationNumber.Location = new System.Drawing.Point(200, 118);
             this.textBoxRegistrationNumber.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.textBoxRegistrationNumber.Name = "textBoxRegistrationNumber";
-            this.textBoxRegistrationNumber.Size = new System.Drawing.Size(280, 34);
+            this.textBoxRegistrationNumber.Size = new System.Drawing.Size(244, 34);
             this.textBoxRegistrationNumber.TabIndex = 3;
             // 
             // buttonSave

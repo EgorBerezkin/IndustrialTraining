@@ -51,9 +51,9 @@
             this.labelDriver.Location = new System.Drawing.Point(15, 72);
             this.labelDriver.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelDriver.Name = "labelDriver";
-            this.labelDriver.Size = new System.Drawing.Size(93, 29);
+            this.labelDriver.Size = new System.Drawing.Size(98, 29);
             this.labelDriver.TabIndex = 0;
-            this.labelDriver.Text = "Водитель";
+            this.labelDriver.Text = "Водитель:";
             // 
             // labelVehicle
             // 
@@ -61,9 +61,9 @@
             this.labelVehicle.Location = new System.Drawing.Point(15, 118);
             this.labelVehicle.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelVehicle.Name = "labelVehicle";
-            this.labelVehicle.Size = new System.Drawing.Size(141, 29);
+            this.labelVehicle.Size = new System.Drawing.Size(146, 29);
             this.labelVehicle.TabIndex = 1;
-            this.labelVehicle.Text = "Автотранспорт";
+            this.labelVehicle.Text = "Автотранспорт:";
             // 
             // labelStart
             // 
@@ -71,9 +71,9 @@
             this.labelStart.Location = new System.Drawing.Point(15, 217);
             this.labelStart.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelStart.Name = "labelStart";
-            this.labelStart.Size = new System.Drawing.Size(139, 29);
+            this.labelStart.Size = new System.Drawing.Size(144, 29);
             this.labelStart.TabIndex = 3;
-            this.labelStart.Text = "Начало смены";
+            this.labelStart.Text = "Начало смены:";
             // 
             // labelEnd
             // 
@@ -81,9 +81,9 @@
             this.labelEnd.Location = new System.Drawing.Point(16, 261);
             this.labelEnd.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelEnd.Name = "labelEnd";
-            this.labelEnd.Size = new System.Drawing.Size(173, 29);
+            this.labelEnd.Size = new System.Drawing.Size(178, 29);
             this.labelEnd.TabIndex = 4;
-            this.labelEnd.Text = "Окончание смены";
+            this.labelEnd.Text = "Окончание смены:";
             // 
             // comboBoxDriver
             // 
@@ -153,9 +153,9 @@
             this.labelRoute.Location = new System.Drawing.Point(16, 168);
             this.labelRoute.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelRoute.Name = "labelRoute";
-            this.labelRoute.Size = new System.Drawing.Size(92, 29);
+            this.labelRoute.Size = new System.Drawing.Size(97, 29);
             this.labelRoute.TabIndex = 12;
-            this.labelRoute.Text = "Маршрут";
+            this.labelRoute.Text = "Маршрут:";
             // 
             // comboBoxRoute
             // 

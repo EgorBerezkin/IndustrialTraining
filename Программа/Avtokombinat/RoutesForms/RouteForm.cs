@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using System.Windows.Forms;
 using LibraryAvtokombinat.Models;
 using LibraryAvtokombinat.Services;
@@ -36,8 +37,16 @@ namespace Avtokombinat.RoutesForms
         // Загрузка маршрутов
         private void LoadRoutes(int routeId = 0)
         {
+            var routes = routeService.GetAllRoutes();
+            string searchText = textBoxSearch.Text.Trim();
+
+            if (!string.IsNullOrEmpty(searchText))
+            {
+                routes = routes.Where(r => (r.Name ?? "").IndexOf(searchText, StringComparison.OrdinalIgnoreCase) >= 0).ToList();
+            }
+
             dataGridViewRoutes.DataSource = null;
-            dataGridViewRoutes.DataSource = routeService.GetAllRoutes();
+            dataGridViewRoutes.DataSource = routes;
 
             if (dataGridViewRoutes.Columns["Id"] != null)
                 dataGridViewRoutes.Columns["Id"].Visible = false;
@@ -193,6 +202,11 @@ namespace Avtokombinat.RoutesForms
                 MessageBox.Show("Не удалось удалить маршрут:\n" + ex.Message, "Ошибка",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        private void textBoxSearch_TextChanged(object sender, EventArgs e)
+        {
+            LoadRoutes(selectedRouteId);
         }
     }
 }

@@ -37,8 +37,12 @@
             this.label1 = new System.Windows.Forms.Label();
             this.dataGridViewPoints = new System.Windows.Forms.DataGridView();
             this.labelPolosa = new System.Windows.Forms.Label();
+            this.panelSearch = new System.Windows.Forms.Panel();
+            this.textBoxSearch = new System.Windows.Forms.TextBox();
+            this.labelSearch = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewRoutes)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewPoints)).BeginInit();
+            this.panelSearch.SuspendLayout();
             this.SuspendLayout();
             // 
             // labelRoutes
@@ -148,12 +152,42 @@
             this.labelPolosa.Text = "---------------------------------------------------------------------------------" +
     "-------------------------------------------------";
             // 
+            // panelSearch
+            // 
+            this.panelSearch.BackColor = System.Drawing.Color.AntiqueWhite;
+            this.panelSearch.Controls.Add(this.textBoxSearch);
+            this.panelSearch.Controls.Add(this.labelSearch);
+            this.panelSearch.Location = new System.Drawing.Point(632, 102);
+            this.panelSearch.Name = "panelSearch";
+            this.panelSearch.Size = new System.Drawing.Size(426, 52);
+            this.panelSearch.TabIndex = 14;
+            // 
+            // textBoxSearch
+            // 
+            this.textBoxSearch.Font = new System.Drawing.Font("Franklin Gothic Medium Cond", 13.8F);
+            this.textBoxSearch.Location = new System.Drawing.Point(201, 9);
+            this.textBoxSearch.Name = "textBoxSearch";
+            this.textBoxSearch.Size = new System.Drawing.Size(218, 34);
+            this.textBoxSearch.TabIndex = 11;
+            this.textBoxSearch.TextChanged += new System.EventHandler(this.textBoxSearch_TextChanged);
+            // 
+            // labelSearch
+            // 
+            this.labelSearch.AutoSize = true;
+            this.labelSearch.Font = new System.Drawing.Font("Franklin Gothic Medium Cond", 13.8F);
+            this.labelSearch.Location = new System.Drawing.Point(3, 12);
+            this.labelSearch.Name = "labelSearch";
+            this.labelSearch.Size = new System.Drawing.Size(238, 29);
+            this.labelSearch.TabIndex = 0;
+            this.labelSearch.Text = "Поиск по наименованию:";
+            // 
             // RouteForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 23F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FloralWhite;
             this.ClientSize = new System.Drawing.Size(1226, 786);
+            this.Controls.Add(this.panelSearch);
             this.Controls.Add(this.dataGridViewPoints);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.buttonDeleteRoute);
@@ -169,6 +203,8 @@
             this.Text = "Вкладка \"Маршруты\"";
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewRoutes)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewPoints)).EndInit();
+            this.panelSearch.ResumeLayout(false);
+            this.panelSearch.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -184,5 +220,8 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.DataGridView dataGridViewPoints;
         private System.Windows.Forms.Label labelPolosa;
+        private System.Windows.Forms.Panel panelSearch;
+        private System.Windows.Forms.TextBox textBoxSearch;
+        private System.Windows.Forms.Label labelSearch;
     }
 }

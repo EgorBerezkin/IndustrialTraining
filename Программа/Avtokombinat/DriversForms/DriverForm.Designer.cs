@@ -36,10 +36,10 @@
             this.labelTitle = new System.Windows.Forms.Label();
             this.labelPolosa = new System.Windows.Forms.Label();
             this.textBoxSearch = new System.Windows.Forms.TextBox();
-            this.panel1 = new System.Windows.Forms.Panel();
+            this.panelSearch = new System.Windows.Forms.Panel();
             this.labelSearch = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewDrivers)).BeginInit();
-            this.panel1.SuspendLayout();
+            this.panelSearch.SuspendLayout();
             this.SuspendLayout();
             // 
             // buttonDelete
@@ -128,15 +128,15 @@
             this.textBoxSearch.TabIndex = 11;
             this.textBoxSearch.TextChanged += new System.EventHandler(this.textBoxSearch_TextChanged);
             // 
-            // panel1
+            // panelSearch
             // 
-            this.panel1.BackColor = System.Drawing.Color.AntiqueWhite;
-            this.panel1.Controls.Add(this.textBoxSearch);
-            this.panel1.Controls.Add(this.labelSearch);
-            this.panel1.Location = new System.Drawing.Point(632, 102);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(426, 52);
-            this.panel1.TabIndex = 12;
+            this.panelSearch.BackColor = System.Drawing.Color.AntiqueWhite;
+            this.panelSearch.Controls.Add(this.textBoxSearch);
+            this.panelSearch.Controls.Add(this.labelSearch);
+            this.panelSearch.Location = new System.Drawing.Point(632, 102);
+            this.panelSearch.Name = "panelSearch";
+            this.panelSearch.Size = new System.Drawing.Size(426, 52);
+            this.panelSearch.TabIndex = 12;
             // 
             // labelSearch
             // 
@@ -154,7 +154,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FloralWhite;
             this.ClientSize = new System.Drawing.Size(1226, 786);
-            this.Controls.Add(this.panel1);
+            this.Controls.Add(this.panelSearch);
             this.Controls.Add(this.buttonDelete);
             this.Controls.Add(this.buttonEdit);
             this.Controls.Add(this.buttonAdd);
@@ -167,8 +167,8 @@
             this.Name = "DriverForm";
             this.Text = "Вкладка \"Водители\"";
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewDrivers)).EndInit();
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
+            this.panelSearch.ResumeLayout(false);
+            this.panelSearch.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -183,7 +183,7 @@
         private System.Windows.Forms.Label labelTitle;
         private System.Windows.Forms.Label labelPolosa;
         private System.Windows.Forms.TextBox textBoxSearch;
-        private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.Panel panelSearch;
         private System.Windows.Forms.Label labelSearch;
     }
 }
