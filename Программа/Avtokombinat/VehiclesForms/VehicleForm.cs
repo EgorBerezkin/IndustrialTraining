@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Windows.Forms;
 using Avtokombinat.VehiclesForms;
 using LibraryAvtokombinat.Models;
@@ -9,6 +11,7 @@ namespace Avtokombinat
     public partial class VehicleForm : Form
     {
         private VehicleService vehicleService = new VehicleService();
+        private List<Vehicle> allVehicles = new List<Vehicle>();
 
         public VehicleForm()
         {
@@ -21,23 +24,32 @@ namespace Avtokombinat
         {
             try
             {
-                dataGridViewVehicles.DataSource = null;
-                dataGridViewVehicles.DataSource = vehicleService.GetAllVehicles();
-
-                if (dataGridViewVehicles.Columns["ID"] != null)
-                    dataGridViewVehicles.Columns["ID"].HeaderText = "Номер";
-
-                if (dataGridViewVehicles.Columns["Brand"] != null)
-                    dataGridViewVehicles.Columns["Brand"].HeaderText = "Марка";
-
-                if (dataGridViewVehicles.Columns["RegistrationNumber"] != null)
-                    dataGridViewVehicles.Columns["RegistrationNumber"].HeaderText = "Регистрационный номер";
+                allVehicles = vehicleService.GetAllVehicles();
+                FilterVehicles(textBoxSearch.Text);
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Ошибка загрузки автомобилей: " + ex.Message);
+                MessageBox.Show("Ошибка загрузки автотранспортов: " + ex.Message);
             }
         }
+        // Фильтрация автомобилей по регистрационному номеру
+        private void FilterVehicles(string searchText)
+        {
+            var filteredVehicles = allVehicles.Where(v => v.RegistrationNumber.IndexOf(searchText, StringComparison.OrdinalIgnoreCase) >= 0).ToList();
+
+            dataGridViewVehicles.DataSource = null;
+            dataGridViewVehicles.DataSource = filteredVehicles;
+
+            if (dataGridViewVehicles.Columns["ID"] != null)
+                dataGridViewVehicles.Columns["ID"].HeaderText = "Номер";
+
+            if (dataGridViewVehicles.Columns["Brand"] != null)
+                dataGridViewVehicles.Columns["Brand"].HeaderText = "Марка";
+
+            if (dataGridViewVehicles.Columns["RegistrationNumber"] != null)
+                dataGridViewVehicles.Columns["RegistrationNumber"].HeaderText = "Регистрационный номер";
+        }
+
         // Кнопка добавления автомобиля
         private void buttonAdd_Click(object sender, EventArgs e)
         {
@@ -50,11 +62,11 @@ namespace Avtokombinat
                         vehicleService.AddVehicle(form.Vehicle);
                         LoadVehicles();
 
-                        MessageBox.Show("Автомобиль успешно добавлен.");
+                        MessageBox.Show("Автотранспорт успешно добавлен.");
                     }
                     catch (Exception ex)
                     {
-                        MessageBox.Show("Ошибка добавления автомобиля: " + ex.Message);
+                        MessageBox.Show("Ошибка добавления автотранспорт: " + ex.Message);
                     }
                 }
             }
@@ -64,7 +76,7 @@ namespace Avtokombinat
         {
             if (dataGridViewVehicles.CurrentRow == null)
             {
-                MessageBox.Show("Выберите автомобиль.");
+                MessageBox.Show("Выберите автотранспорт.");
                 return;
             }
 
@@ -81,11 +93,11 @@ namespace Avtokombinat
                         vehicleService.UpdateVehicle(form.Vehicle);
                         LoadVehicles();
 
-                        MessageBox.Show("Данные автомобиля изменены.");
+                        MessageBox.Show("Данные автотранспорта изменены.");
                     }
                     catch (Exception ex)
                     {
-                        MessageBox.Show("Ошибка изменения автомобиля: " + ex.Message);
+                        MessageBox.Show("Ошибка изменения автотранспорта: " + ex.Message);
                     }
                 }
             }
@@ -95,7 +107,7 @@ namespace Avtokombinat
         {
             if (dataGridViewVehicles.CurrentRow == null)
             {
-                MessageBox.Show("Выберите автомобиль.");
+                MessageBox.Show("Выберите автотранспорт.");
                 return;
             }
 
@@ -103,7 +115,7 @@ namespace Avtokombinat
             if (selectedVehicle == null)
                 return;
 
-            DialogResult result = MessageBox.Show("Вы действительно хотите удалить автомобиль?", "Удаление",
+            DialogResult result = MessageBox.Show("Вы действительно хотите удалить автотранспорт?", "Удаление",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
             if (result == DialogResult.Yes)
@@ -113,13 +125,18 @@ namespace Avtokombinat
                     vehicleService.DeleteVehicle(selectedVehicle.Id);
                     LoadVehicles();
 
-                    MessageBox.Show("Автомобиль удалён.");
+                    MessageBox.Show("автотранспорт удалён.");
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show("Не удалось удалить автомобиль: " + ex.Message);
+                    MessageBox.Show("Не удалось удалить автотранспорт: " + ex.Message);
                 }
             }
+        }
+
+        private void textBoxSearch_TextChanged(object sender, EventArgs e)
+        {
+            FilterVehicles(textBoxSearch.Text);
         }
     }
 }

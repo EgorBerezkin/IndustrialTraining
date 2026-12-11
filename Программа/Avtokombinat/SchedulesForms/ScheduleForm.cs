@@ -159,7 +159,7 @@ namespace Avtokombinat
                     worksheet.Cell(2, 1).Value = "Период: " + weekStart.ToString("dd.MM.yyyy") + " — " + weekStart.AddDays(6).ToString("dd.MM.yyyy");
                     worksheet.Range(2, 1, 2, 6).Merge();
                     // Заголовки столбцов
-                    string[] headers = { "День недели", "Водитель", "Автомобиль", "Маршрут", "Начало смены", "Окончание смены" };
+                    string[] headers = { "День недели", "Водитель", "Автотранспорт", "Маршрут", "Начало смены", "Окончание смены" };
                     for (int i = 0; i < headers.Length; i++)
                     {
                         worksheet.Cell(4, i + 1).Value = headers[i];

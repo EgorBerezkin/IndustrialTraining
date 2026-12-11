@@ -132,7 +132,7 @@
             this.buttonVehicles.Name = "buttonVehicles";
             this.buttonVehicles.Size = new System.Drawing.Size(189, 86);
             this.buttonVehicles.TabIndex = 2;
-            this.buttonVehicles.Text = "Автомобили";
+            this.buttonVehicles.Text = "Автотранспорт";
             this.buttonVehicles.UseVisualStyleBackColor = true;
             // 
             // panelContent

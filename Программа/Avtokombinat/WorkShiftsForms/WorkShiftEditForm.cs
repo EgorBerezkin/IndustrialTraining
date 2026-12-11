@@ -83,7 +83,7 @@ namespace Avtokombinat.WorkShiftsForms
         {
             if (comboBoxDriver.SelectedValue == null || comboBoxVehicle.SelectedValue == null)
             {
-                MessageBox.Show("Выберите водителя и автомобиль.");
+                MessageBox.Show("Выберите водителя и автотранспорт.");
                 return;
             }
 

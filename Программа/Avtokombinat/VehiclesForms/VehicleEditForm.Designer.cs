@@ -45,9 +45,9 @@
             this.labelBrand.Location = new System.Drawing.Point(15, 72);
             this.labelBrand.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelBrand.Name = "labelBrand";
-            this.labelBrand.Size = new System.Drawing.Size(186, 29);
+            this.labelBrand.Size = new System.Drawing.Size(220, 29);
             this.labelBrand.TabIndex = 0;
-            this.labelBrand.Text = "Марка автомобиля:";
+            this.labelBrand.Text = "Марка автотранспорта:";
             // 
             // labelRegistrationNumber
             // 

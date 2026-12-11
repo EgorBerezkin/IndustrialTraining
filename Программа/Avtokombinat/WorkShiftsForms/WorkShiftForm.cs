@@ -52,7 +52,7 @@ namespace Avtokombinat
 
                 dataGridViewShifts.Columns["Id"].HeaderText = "Номер смены";
                 dataGridViewShifts.Columns["Driver"].HeaderText = "Водитель";
-                dataGridViewShifts.Columns["Vehicle"].HeaderText = "Автомобиль";
+                dataGridViewShifts.Columns["Vehicle"].HeaderText = "Автотранспорт";
                 dataGridViewShifts.Columns["Route"].HeaderText = "Маршрут";
                 dataGridViewShifts.Columns["StartTime"].HeaderText = "Начало смены";
                 dataGridViewShifts.Columns["EndTime"].HeaderText = "Окончание смены";

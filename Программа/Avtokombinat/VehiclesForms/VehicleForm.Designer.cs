@@ -35,7 +35,11 @@
             this.buttonEdit = new System.Windows.Forms.Button();
             this.buttonDelete = new System.Windows.Forms.Button();
             this.labelPolosa = new System.Windows.Forms.Label();
+            this.panel1 = new System.Windows.Forms.Panel();
+            this.textBoxSearch = new System.Windows.Forms.TextBox();
+            this.labelSearch = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewVehicles)).BeginInit();
+            this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
             // labelTitle
@@ -44,9 +48,9 @@
             this.labelTitle.Font = new System.Drawing.Font("Franklin Gothic Heavy", 25.8F, System.Drawing.FontStyle.Italic);
             this.labelTitle.Location = new System.Drawing.Point(22, 19);
             this.labelTitle.Name = "labelTitle";
-            this.labelTitle.Size = new System.Drawing.Size(273, 50);
+            this.labelTitle.Size = new System.Drawing.Size(325, 50);
             this.labelTitle.TabIndex = 0;
-            this.labelTitle.Text = "Автомобили";
+            this.labelTitle.Text = "Автотранспорт";
             // 
             // dataGridViewVehicles
             // 
@@ -115,12 +119,42 @@
             this.labelPolosa.Text = "---------------------------------------------------------------------------------" +
     "-------------------------------------------------";
             // 
+            // panel1
+            // 
+            this.panel1.BackColor = System.Drawing.Color.AntiqueWhite;
+            this.panel1.Controls.Add(this.textBoxSearch);
+            this.panel1.Controls.Add(this.labelSearch);
+            this.panel1.Location = new System.Drawing.Point(632, 102);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(426, 52);
+            this.panel1.TabIndex = 13;
+            // 
+            // textBoxSearch
+            // 
+            this.textBoxSearch.Font = new System.Drawing.Font("Franklin Gothic Medium Cond", 13.8F);
+            this.textBoxSearch.Location = new System.Drawing.Point(282, 9);
+            this.textBoxSearch.Name = "textBoxSearch";
+            this.textBoxSearch.Size = new System.Drawing.Size(137, 34);
+            this.textBoxSearch.TabIndex = 11;
+            this.textBoxSearch.TextChanged += new System.EventHandler(this.textBoxSearch_TextChanged);
+            // 
+            // labelSearch
+            // 
+            this.labelSearch.AutoSize = true;
+            this.labelSearch.Font = new System.Drawing.Font("Franklin Gothic Medium Cond", 13.8F);
+            this.labelSearch.Location = new System.Drawing.Point(3, 12);
+            this.labelSearch.Name = "labelSearch";
+            this.labelSearch.Size = new System.Drawing.Size(334, 29);
+            this.labelSearch.TabIndex = 0;
+            this.labelSearch.Text = "Поиск по регистрационному номеру:";
+            // 
             // VehicleForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 23F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FloralWhite;
             this.ClientSize = new System.Drawing.Size(1226, 786);
+            this.Controls.Add(this.panel1);
             this.Controls.Add(this.buttonDelete);
             this.Controls.Add(this.buttonEdit);
             this.Controls.Add(this.buttonAdd);
@@ -133,6 +167,8 @@
             this.Name = "VehicleForm";
             this.Text = "Вкладка \"Автомобили\"";
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewVehicles)).EndInit();
+            this.panel1.ResumeLayout(false);
+            this.panel1.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -146,5 +182,8 @@
         private System.Windows.Forms.Button buttonEdit;
         private System.Windows.Forms.Button buttonDelete;
         private System.Windows.Forms.Label labelPolosa;
+        private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.TextBox textBoxSearch;
+        private System.Windows.Forms.Label labelSearch;
     }
 }

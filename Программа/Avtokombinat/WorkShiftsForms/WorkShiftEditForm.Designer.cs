@@ -61,9 +61,9 @@
             this.labelVehicle.Location = new System.Drawing.Point(15, 118);
             this.labelVehicle.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelVehicle.Name = "labelVehicle";
-            this.labelVehicle.Size = new System.Drawing.Size(118, 29);
+            this.labelVehicle.Size = new System.Drawing.Size(141, 29);
             this.labelVehicle.TabIndex = 1;
-            this.labelVehicle.Text = "Автомобиль";
+            this.labelVehicle.Text = "Автотранспорт";
             // 
             // labelStart
             // 
