@@ -61,6 +61,9 @@
             this.buttonEditShift = new System.Windows.Forms.Button();
             this.buttonAddShift = new System.Windows.Forms.Button();
             this.labelPolosa = new System.Windows.Forms.Label();
+            this.panelFilter = new System.Windows.Forms.Panel();
+            this.comboBoxFilter = new System.Windows.Forms.ComboBox();
+            this.labelFilter = new System.Windows.Forms.Label();
             this.panelSunday.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewSunday)).BeginInit();
             this.panel1.SuspendLayout();
@@ -77,6 +80,7 @@
             this.panelTuesday.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewTuesday)).BeginInit();
             this.panel2.SuspendLayout();
+            this.panelFilter.SuspendLayout();
             this.SuspendLayout();
             // 
             // panelSunday
@@ -377,6 +381,7 @@
             // 
             // panel2
             // 
+            this.panel2.Controls.Add(this.panelFilter);
             this.panel2.Controls.Add(this.buttonExportExcel);
             this.panel2.Controls.Add(this.labelTitle);
             this.panel2.Controls.Add(this.buttonPreviousWeek);
@@ -496,6 +501,36 @@
             this.labelPolosa.Text = "---------------------------------------------------------------------------------" +
     "-------------------------------------------------";
             // 
+            // panelFilter
+            // 
+            this.panelFilter.BackColor = System.Drawing.Color.AntiqueWhite;
+            this.panelFilter.Controls.Add(this.comboBoxFilter);
+            this.panelFilter.Controls.Add(this.labelFilter);
+            this.panelFilter.Location = new System.Drawing.Point(828, 141);
+            this.panelFilter.Name = "panelFilter";
+            this.panelFilter.Size = new System.Drawing.Size(426, 52);
+            this.panelFilter.TabIndex = 21;
+            // 
+            // comboBoxFilter
+            // 
+            this.comboBoxFilter.Font = new System.Drawing.Font("Franklin Gothic Medium Cond", 13.8F);
+            this.comboBoxFilter.FormattingEnabled = true;
+            this.comboBoxFilter.Location = new System.Drawing.Point(133, 9);
+            this.comboBoxFilter.Name = "comboBoxFilter";
+            this.comboBoxFilter.Size = new System.Drawing.Size(285, 37);
+            this.comboBoxFilter.TabIndex = 1;
+            this.comboBoxFilter.SelectedIndexChanged += new System.EventHandler(this.comboBoxFilter_SelectedIndexChanged);
+            // 
+            // labelFilter
+            // 
+            this.labelFilter.AutoSize = true;
+            this.labelFilter.Font = new System.Drawing.Font("Franklin Gothic Medium Cond", 13.8F);
+            this.labelFilter.Location = new System.Drawing.Point(3, 12);
+            this.labelFilter.Name = "labelFilter";
+            this.labelFilter.Size = new System.Drawing.Size(150, 29);
+            this.labelFilter.TabIndex = 0;
+            this.labelFilter.Text = "Фильтр по ФИО:";
+            // 
             // ScheduleForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 23F);
@@ -533,6 +568,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewTuesday)).EndInit();
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
+            this.panelFilter.ResumeLayout(false);
+            this.panelFilter.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -570,5 +607,8 @@
         private System.Windows.Forms.Button buttonEditShift;
         private System.Windows.Forms.Button buttonAddShift;
         private System.Windows.Forms.Label labelPolosa;
+        private System.Windows.Forms.Panel panelFilter;
+        private System.Windows.Forms.ComboBox comboBoxFilter;
+        private System.Windows.Forms.Label labelFilter;
     }
 }

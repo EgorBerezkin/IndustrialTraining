@@ -21,6 +21,12 @@ namespace Avtokombinat
         private int? selectedShiftId = null;
         private DataGridView selectedGrid = null;
 
+        private class DriverFilterItem
+        {
+            public int? DriverId { get; set; }
+            public string FIO { get; set; }
+        }
+
         public ScheduleForm()
         {
             InitializeComponent();
@@ -44,6 +50,7 @@ namespace Avtokombinat
             ConfigureGrid(dataGridViewSaturday);
             ConfigureGrid(dataGridViewSunday);
 
+            LoadDriversToComboBox();
             LoadWeek();
         }
 
@@ -94,8 +101,10 @@ namespace Avtokombinat
         // Загрузка смен конкретного дня
         private void LoadDay(DataGridView grid, DateTime date, List<WorkShift> shifts, List<Driver> drivers, List<Vehicle> vehicles, List<Route> routes)
         {
-            var dayShifts = shifts
+            var selectedDriverId = GetSelectedDriverId();
+            var dayShifts = allShifts
                 .Where(s => s.StartTime.Date == date.Date)
+                .Where(s => !selectedDriverId.HasValue || s.DriverId == selectedDriverId.Value)
                 .OrderBy(s => s.StartTime)
                 .Select(s =>
                 {
@@ -145,6 +154,13 @@ namespace Avtokombinat
                 List<Driver> drivers = driverService.GetAllDrivers();
                 List<Vehicle> vehicles = vehicleService.GetAllVehicles();
                 List<Route> routes = routeService.GetAllRoutes();
+
+                // Применяем фильтр по выбранному водителю
+                if (comboBoxFilter.SelectedValue != null && comboBoxFilter.SelectedValue.ToString() != "0")
+                {
+                    int driverId = Convert.ToInt32(comboBoxFilter.SelectedValue);
+                    shifts = shifts.Where(s => s.DriverId == driverId).ToList();
+                }
 
                 using (XLWorkbook workbook = new XLWorkbook())
                 {
@@ -222,6 +238,13 @@ namespace Avtokombinat
                     // Сохранение файла
                     SaveFileDialog saveDialog = new SaveFileDialog();
                     saveDialog.Filter = "Excel файл (*.xlsx)|*.xlsx";
+                    string driverName = "Все водители";
+                    if (comboBoxFilter.SelectedValue != null && comboBoxFilter.SelectedValue.ToString() != "0")
+                    {
+                        Driver selectedDriver = drivers.FirstOrDefault(d => d.Id == Convert.ToInt32(comboBoxFilter.SelectedValue));
+                        if (selectedDriver != null)
+                            driverName = selectedDriver.FIO;
+                    }
                     saveDialog.FileName = "График работы " + weekStart.ToString("dd.MM.yyyy") + ".xlsx";
                     if (saveDialog.ShowDialog() == DialogResult.OK)
                     {
@@ -236,6 +259,36 @@ namespace Avtokombinat
                 MessageBox.Show("Ошибка экспорта: " + ex.Message, "Ошибка",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+        private void LoadDriversToComboBox()
+        {
+            var drivers = driverService.GetAllDrivers();
+            var items = new List<DriverFilterItem>
+            {
+                new DriverFilterItem
+                {
+                    DriverId = null,
+                    FIO = "Все водители"
+                }
+            };
+            foreach (var driver in drivers)
+            {
+                items.Add(new DriverFilterItem
+                {
+                    DriverId = driver.Id,
+                    FIO = driver.FIO
+                });
+            }
+            comboBoxFilter.DataSource = items;
+            comboBoxFilter.DisplayMember = "FIO";
+            comboBoxFilter.ValueMember = "DriverId";
+            comboBoxFilter.SelectedIndex = 0;
+        }
+        private int? GetSelectedDriverId()
+        {
+            if (comboBoxFilter.SelectedItem is DriverFilterItem item)
+                return item.DriverId;
+            return null;
         }
 
         private void buttonPreviousWeek_Click(object sender, EventArgs e)
@@ -327,6 +380,11 @@ namespace Avtokombinat
         private void buttonExportExcel_Click(object sender, EventArgs e)
         {
             ExportToExcel();
+        }
+
+        private void comboBoxFilter_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            LoadWeek();
         }
     }
 }
